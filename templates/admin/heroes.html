@@ -1,0 +1,211 @@
+{% extends "base.html" %}
+
+{% block title %}Manage War Heroes | JAI HIND KI SENA 🇮🇳{% endblock %}
+
+{% block content %}
+<div class="dashboard-container container">
+  
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+    <div>
+      <div class="d-flex align-items-center gap-2 mb-1">
+        <a href="{{ url_for('admin.index') }}" class="text-warning text-decoration-none small">
+          <i class="fas fa-arrow-left me-1"></i> HQ Console
+        </a>
+        <span class="text-muted">/</span>
+        <span class="text-muted small">Hall of Fame</span>
+      </div>
+      <h3 class="fw-bold text-white mb-0">Param Vir Chakra &amp; War Heroes Manager</h3>
+    </div>
+    <button class="btn btn-saffron" data-bs-toggle="modal" data-bs-target="#createHeroModal">
+      <i class="fas fa-plus-circle me-1"></i> Add Gallantry Hero
+    </button>
+  </div>
+
+  <div class="row g-4">
+    {% for h in heroes %}
+    <div class="col-md-6 col-lg-4">
+      <div class="card-tactical h-100 d-flex flex-column justify-content-between overflow-hidden">
+        <div>
+          <div class="position-relative">
+            <img src="{{ h.image_url }}" alt="{{ h.name }}" class="hero-card-img" style="height: 200px;">
+            <span class="position-absolute top-0 end-0 m-2 badge bg-warning text-dark fw-bold">
+              {{ h.award }}
+            </span>
+            <span class="position-absolute bottom-0 start-0 m-2 badge bg-dark border border-secondary text-light">
+              {{ h.service_branch }} • {{ h.year }}
+            </span>
+          </div>
+
+          <div class="p-3">
+            <h5 class="fw-bold text-white mb-1">{{ h.rank_title }} {{ h.name }}</h5>
+            <small class="text-warning d-block mb-2">{{ h.regiment }} • {{ h.battle }}</small>
+            <p class="small text-muted line-clamp-3 mb-0" style="display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">
+              {{ h.summary }}
+            </p>
+          </div>
+        </div>
+
+        <div class="p-3 pt-0 border-top border-secondary mt-3 d-flex justify-content-between align-items-center">
+          <a href="{{ url_for('main.hero_detail', hero_id=h.id) }}" class="btn btn-sm btn-outline-light" target="_blank">
+            <i class="fas fa-eye me-1"></i> View Citation
+          </a>
+          <div class="d-flex gap-2">
+            <button class="btn btn-sm btn-outline-warning" data-bs-toggle="modal" data-bs-target="#editHeroModal{{ h.id }}">
+              <i class="fas fa-pencil"></i>
+            </button>
+            <form method="POST" action="{{ url_for('admin.delete_hero', hero_id=h.id) }}" onsubmit="return confirm('Remove war hero {{ h.name }}?');">
+              <button type="submit" class="btn btn-sm btn-outline-danger">
+                <i class="fas fa-trash"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Hero Modal -->
+    <div class="modal fade" id="editHeroModal{{ h.id }}" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bg-dark text-white border" style="border-color: var(--army-gold) !important;">
+          <div class="modal-header border-secondary">
+            <h5 class="modal-title fw-bold text-warning">Edit Hero Profile: {{ h.name }}</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          </div>
+          <form method="POST" action="{{ url_for('admin.edit_hero', hero_id=h.id) }}">
+            <div class="modal-body py-3">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label small fw-bold">Name</label>
+                  <input type="text" name="name" class="form-control bg-dark text-white border-secondary" value="{{ h.name }}" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-bold">Rank / Title</label>
+                  <input type="text" name="rank_title" class="form-control bg-dark text-white border-secondary" value="{{ h.rank_title }}" required>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label small fw-bold">Award</label>
+                  <input type="text" name="award" class="form-control bg-dark text-white border-secondary" value="{{ h.award }}" required>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label small fw-bold">Service Branch</label>
+                  <select name="service_branch" class="form-select bg-dark text-white border-secondary">
+                    <option value="Indian Army" {% if h.service_branch == 'Indian Army' %}selected{% endif %}>Indian Army</option>
+                    <option value="Indian Navy" {% if h.service_branch == 'Indian Navy' %}selected{% endif %}>Indian Navy</option>
+                    <option value="Indian Air Force" {% if h.service_branch == 'Indian Air Force' %}selected{% endif %}>Indian Air Force</option>
+                  </select>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label small fw-bold">Year</label>
+                  <input type="number" name="year" class="form-control bg-dark text-white border-secondary" value="{{ h.year }}" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-bold">Battle / Operation</label>
+                  <input type="text" name="battle" class="form-control bg-dark text-white border-secondary" value="{{ h.battle }}" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-bold">Regiment / Unit</label>
+                  <input type="text" name="regiment" class="form-control bg-dark text-white border-secondary" value="{{ h.regiment }}" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-bold">Image URL / Path</label>
+                  <input type="text" name="image_url" class="form-control bg-dark text-white border-secondary" value="{{ h.image_url }}" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-bold">Iconic War Quote</label>
+                  <input type="text" name="quote" class="form-control bg-dark text-white border-secondary" value="{{ h.quote or '' }}">
+                </div>
+                <div class="col-12">
+                  <label class="form-label small fw-bold">Summary</label>
+                  <textarea name="summary" rows="2" class="form-control bg-dark text-white border-secondary" required>{{ h.summary }}</textarea>
+                </div>
+                <div class="col-12">
+                  <label class="form-label small fw-bold">Full Official Gallantry Citation</label>
+                  <textarea name="citation" rows="4" class="form-control bg-dark text-white border-secondary" required>{{ h.citation }}</textarea>
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer border-secondary">
+              <button type="button" class="btn btn-outline-light btn-sm" data-bs-dismiss="modal">Cancel</button>
+              <button type="submit" class="btn btn-saffron btn-sm fw-bold">Update Hero Profile</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+</div>
+
+<!-- Create Hero Modal -->
+<div class="modal fade" id="createHeroModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content bg-dark text-white border" style="border-color: var(--army-gold) !important;">
+      <div class="modal-header border-secondary">
+        <h5 class="modal-title fw-bold text-warning">
+          <i class="fas fa-plus-circle me-2"></i> Add War Hero to Hall of Fame
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <form method="POST" action="{{ url_for('admin.create_hero') }}">
+        <div class="modal-body py-3">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">Hero Name *</label>
+              <input type="text" name="name" class="form-control bg-dark text-white border-secondary" placeholder="e.g. Vikram Batra" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">Military Rank / Title *</label>
+              <input type="text" name="rank_title" class="form-control bg-dark text-white border-secondary" placeholder="e.g. Captain" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-bold">Award *</label>
+              <input type="text" name="award" class="form-control bg-dark text-white border-secondary" value="Param Vir Chakra (PVC)" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-bold">Service Branch *</label>
+              <select name="service_branch" class="form-select bg-dark text-white border-secondary" required>
+                <option value="Indian Army">Indian Army</option>
+                <option value="Indian Navy">Indian Navy</option>
+                <option value="Indian Air Force">Indian Air Force</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-bold">Year of Action *</label>
+              <input type="number" name="year" class="form-control bg-dark text-white border-secondary" value="1999" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">Battle / War *</label>
+              <input type="text" name="battle" class="form-control bg-dark text-white border-secondary" placeholder="e.g. Kargil War 1999" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">Regiment / Unit *</label>
+              <input type="text" name="regiment" class="form-control bg-dark text-white border-secondary" placeholder="e.g. 13 JAK RIF" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">Image URL / Path</label>
+              <input type="text" name="image_url" class="form-control bg-dark text-white border-secondary" value="/static/img/hero-batra.svg">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">Iconic War Quote</label>
+              <input type="text" name="quote" class="form-control bg-dark text-white border-secondary" placeholder="e.g. Yeh Dil Mange More!">
+            </div>
+            <div class="col-12">
+              <label class="form-label small fw-bold">Brief Action Summary *</label>
+              <textarea name="summary" rows="2" class="form-control bg-dark text-white border-secondary" placeholder="High-level description of bravery and valor..." required></textarea>
+            </div>
+            <div class="col-12">
+              <label class="form-label small fw-bold">Full Gallantry Citation *</label>
+              <textarea name="citation" rows="4" class="form-control bg-dark text-white border-secondary" placeholder="Detailed Gazette citation text..." required></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer border-secondary">
+          <button type="button" class="btn btn-outline-light btn-sm" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-saffron btn-sm fw-bold">Add Hero</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

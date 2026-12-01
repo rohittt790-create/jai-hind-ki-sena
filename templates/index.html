@@ -1,0 +1,332 @@
+{% extends "base.html" %}
+
+{% block title %}JAI HIND KI SENA 🇮🇳 | Premier Defence Aspirants &amp; Cadet Portal{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="container text-center py-4">
+    <div class="hero-motto">
+      <i class="fas fa-star me-1 text-warning"></i> SEVA PARAMO DHARMAH • SERVICE BEFORE SELF <i class="fas fa-star ms-1 text-warning"></i>
+    </div>
+    <h1 class="hero-title mt-2">
+      JAI HIND KI SENA 🇮🇳
+    </h1>
+    <p class="hero-subtitle mx-auto">
+      The ultimate tactical preparation platform for Indian defence aspirants, NCC cadets, and engineering graduates. Master written exams, conquer physical standards, and prepare for the 5-Day SSB interview with pride and honour.
+    </p>
+
+    <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
+      <a href="{{ url_for('main.eligibility') }}" class="btn btn-lg btn-saffron px-4">
+        <i class="fas fa-calculator me-2"></i> Check My Eligibility
+      </a>
+      <a href="{{ url_for('quiz.list_quizzes') }}" class="btn btn-lg btn-army-outline px-4">
+        <i class="fas fa-pen-nib me-2"></i> Start Mock Test
+      </a>
+      <a href="{{ url_for('main.heroes') }}" class="btn btn-lg btn-dark border-secondary text-white px-4">
+        <i class="fas fa-medal me-2 text-warning"></i> Param Vir Chakra Heroes
+      </a>
+    </div>
+
+    <!-- Quick Entry Tags -->
+    <div class="d-flex flex-wrap justify-content-center gap-2 mt-4 pt-2">
+      <span class="badge bg-dark border border-secondary text-light px-3 py-2"><i class="fas fa-graduation-cap me-1 text-warning"></i> NDA (10+2)</span>
+      <span class="badge bg-dark border border-secondary text-light px-3 py-2"><i class="fas fa-shield-alt me-1 text-success"></i> CDS (IMA / OTA / AFA / INA)</span>
+      <span class="badge bg-dark border border-secondary text-light px-3 py-2"><i class="fas fa-jet-fighter me-1 text-info"></i> AFCAT (Flying &amp; Tech)</span>
+      <span class="badge bg-dark border border-secondary text-light px-3 py-2"><i class="fas fa-microchip me-1 text-danger"></i> Army TGC &amp; SSC Tech (Direct SSB)</span>
+      <span class="badge bg-dark border border-secondary text-light px-3 py-2"><i class="fas fa-flag me-1 text-warning"></i> Agnipath Scheme</span>
+    </div>
+  </div>
+</section>
+
+<!-- Live Animated Counter Strip -->
+<section class="stats-strip">
+  <div class="container">
+    <div class="row g-3">
+      <div class="col-6 col-md-3 stat-item">
+        <span class="stat-num counter-val" data-target="15420">15,420</span>
+        <span class="stat-label">Aspirants Prepared</span>
+      </div>
+      <div class="col-6 col-md-3 stat-item">
+        <span class="stat-num counter-val" data-target="32800">32,800</span>
+        <span class="stat-label">Mock Tests Solved</span>
+      </div>
+      <div class="col-6 col-md-3 stat-item">
+        <span class="stat-num counter-val" data-target="21">21</span>
+        <span class="stat-label">PVC Recipients Honoured</span>
+      </div>
+      <div class="col-6 col-md-3 stat-item">
+        <span class="stat-num counter-val" data-target="100">100%</span>
+        <span class="stat-label">Official Portal Links</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Tri-Services Section -->
+<section class="py-5" style="background: rgba(10, 19, 12, 0.6);">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="badge badge-saffron text-uppercase">The Guardians of Bharat</span>
+      <h2 class="fw-bold text-white mt-2">Three Wings of the Indian Armed Forces</h2>
+      <p class="text-muted mx-auto" style="max-width: 650px;">
+        Explore the glorious traditions, command structure, gallantry ribbons, and officer ranks of our land, sea, and aerospace defenders.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      <!-- Indian Army -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card-tactical h-100 p-4">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <span class="badge badge-army"><i class="fas fa-shield-halved me-1"></i> Land Warfare</span>
+            <span class="text-warning small fw-bold">Est. 1895</span>
+          </div>
+          <div class="text-center my-3">
+            <i class="fas fa-person-rifle fa-3x" style="color: var(--army-gold);"></i>
+            <h4 class="fw-bold text-white mt-3 mb-1">INDIAN ARMY</h4>
+            <div class="text-warning small fst-italic">"Seva Paramo Dharmah" (सेवा परमो धर्मः)</div>
+          </div>
+          <p class="text-muted small">
+            The world's second-largest standing army, safeguarding sovereign borders from high-altitude glaciers in Siachen to the Thar desert.
+          </p>
+          <ul class="list-unstyled small text-light mb-4">
+            <li><i class="fas fa-check text-success me-2"></i><strong>Cadet Training:</strong> NDA Pune &amp; IMA Dehradun</li>
+            <li><i class="fas fa-check text-success me-2"></i><strong>Engineers:</strong> Direct TGC &amp; SSC (Tech) SSB</li>
+            <li><i class="fas fa-check text-success me-2"></i><strong>Soldier Entry:</strong> Agniveer General Duty &amp; Tech</li>
+          </ul>
+          <a href="{{ url_for('main.forces', branch='army') }}" class="btn btn-sm btn-army-outline w-100 mt-auto">
+            <i class="fas fa-arrow-right me-1"></i> Explore Army Ranks &amp; Commands
+          </a>
+        </div>
+      </div>
+
+      <!-- Indian Navy -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card-tactical h-100 p-4">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <span class="badge badge-navy"><i class="fas fa-anchor me-1"></i> Maritime Power</span>
+            <span class="text-info small fw-bold">Est. 1612</span>
+          </div>
+          <div class="text-center my-3">
+            <i class="fas fa-ship fa-3x" style="color: #5dade2;"></i>
+            <h4 class="fw-bold text-white mt-3 mb-1">INDIAN NAVY</h4>
+            <div class="text-info small fst-italic">"Shaṁ No Varuṇaḥ" (शं नो वरुणः)</div>
+          </div>
+          <p class="text-muted small">
+            A formidable blue-water navy projecting peace and power across the Indian Ocean Region with indigenous aircraft carriers and SSBNs.
+          </p>
+          <ul class="list-unstyled small text-light mb-4">
+            <li><i class="fas fa-check text-info me-2"></i><strong>Cadet Training:</strong> Indian Naval Academy (INA), Ezhimala</li>
+            <li><i class="fas fa-check text-info me-2"></i><strong>Engineers:</strong> Naval Tech &amp; Submarine Cadre</li>
+            <li><i class="fas fa-check text-info me-2"></i><strong>Sailor Entry:</strong> Agniveer SSR &amp; MR</li>
+          </ul>
+          <a href="{{ url_for('main.forces', branch='navy') }}" class="btn btn-sm btn-army-outline w-100 mt-auto">
+            <i class="fas fa-arrow-right me-1"></i> Explore Navy Ranks &amp; Fleets
+          </a>
+        </div>
+      </div>
+
+      <!-- Indian Air Force -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card-tactical h-100 p-4">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <span class="badge badge-airforce"><i class="fas fa-jet-fighter me-1"></i> Aerospace Superiority</span>
+            <span class="text-light small fw-bold">Est. 8 Oct 1932</span>
+          </div>
+          <div class="text-center my-3">
+            <i class="fas fa-plane-up fa-3x" style="color: #90cdf4;"></i>
+            <h4 class="fw-bold text-white mt-3 mb-1">INDIAN AIR FORCE</h4>
+            <div class="text-light small fst-italic">"Nabhaḥ-Spṛśaṁ Dīptam" (नभः स्पृशं दीप्तम्)</div>
+          </div>
+          <p class="text-muted small">
+            Guardians of the Indian skies equipped with state-of-the-art 4.5 generation fighters, AWACS, and indigenously developed Tejas aircraft.
+          </p>
+          <ul class="list-unstyled small text-light mb-4">
+            <li><i class="fas fa-check text-primary me-2"></i><strong>Cadet Training:</strong> Air Force Academy (AFA), Dundigal</li>
+            <li><i class="fas fa-check text-primary me-2"></i><strong>Engineers:</strong> AFCAT Aeronautical Tech (EKT)</li>
+            <li><i class="fas fa-check text-primary me-2"></i><strong>Airman Entry:</strong> Agniveervayu Intake</li>
+          </ul>
+          <a href="{{ url_for('main.forces', branch='airforce') }}" class="btn btn-sm btn-army-outline w-100 mt-auto">
+            <i class="fas fa-arrow-right me-1"></i> Explore IAF Wings &amp; Squadrons
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Official Recruitment Notices Section -->
+<section class="py-5">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-end mb-4">
+      <div>
+        <span class="badge badge-saffron text-uppercase">Defence Career Alerts</span>
+        <h2 class="fw-bold text-white mt-2">Active &amp; Upcoming Defence Recruitments</h2>
+        <p class="text-muted mb-0">Direct access to official examination portals. Always verify authentic notification PDF via official websites.</p>
+      </div>
+      <a href="{{ url_for('main.recruitment') }}" class="btn btn-army-outline mt-3 mt-md-0">
+        View All Notifications <i class="fas fa-arrow-right ms-1"></i>
+      </a>
+    </div>
+
+    <!-- Disclaimer Box -->
+    <div class="alert alert-dark border-secondary mb-4 p-3 d-flex align-items-center gap-3" style="background: rgba(255, 153, 51, 0.06); border-left: 4px solid var(--saffron) !important;">
+      <i class="fas fa-shield-cat fa-2x text-warning"></i>
+      <div class="small text-light">
+        <strong>Government Portal Verification Mandate:</strong> This student application does not generate or issue government joining letters. Direct official application links are provided for each verified UPSC, Army, Navy, and Air Force recruitment notice.
+      </div>
+    </div>
+
+    <div class="row g-4">
+      {% for notice in notices %}
+        <div class="col-lg-4 col-md-6">
+          <div class="card-tactical h-100 d-flex flex-column">
+            <div class="card-header-tactical">
+              <span class="badge {% if notice.status == 'Active' %}bg-success{% else %}bg-warning text-dark{% endif %}">
+                <i class="fas fa-circle me-1 small"></i> {{ notice.status }}
+              </span>
+              <span class="text-muted small">{{ notice.notification_type }}</span>
+            </div>
+            <div class="p-4 flex-grow-1">
+              <h5 class="fw-bold text-white mb-2">{{ notice.title }}</h5>
+              <div class="mb-3">
+                <span class="badge badge-army small me-1">{{ notice.force_branch }}</span>
+                <span class="badge bg-dark border border-secondary small">{{ notice.entry_name }}</span>
+              </div>
+              <p class="text-muted small mb-3">
+                {{ notice.description[:130] }}...
+              </p>
+              <div class="bg-dark p-2 rounded small text-light mb-3">
+                <div class="d-flex justify-content-between">
+                  <span class="text-muted">Eligible Age:</span>
+                  <span class="fw-bold text-warning">{{ notice.age_min }} - {{ notice.age_max }} yrs</span>
+                </div>
+                <div class="d-flex justify-content-between mt-1">
+                  <span class="text-muted">Qualification:</span>
+                  <span class="fw-bold text-white text-truncate ms-2" style="max-width: 170px;">{{ notice.qualification }}</span>
+                </div>
+              </div>
+            </div>
+            <div class="p-3 border-top border-secondary bg-dark text-center">
+              <a href="{{ notice.official_link }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-saffron w-100">
+                <i class="fas fa-external-link-alt me-1"></i> Official Portal Link
+              </a>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Param Vir Chakra Hall of Fame -->
+<section class="py-5" style="background: rgba(14, 28, 18, 0.85); border-top: 1px solid rgba(212, 175, 55, 0.2); border-bottom: 1px solid rgba(212, 175, 55, 0.2);">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-end mb-4">
+      <div>
+        <span class="badge badge-saffron text-uppercase">Param Vir Chakra</span>
+        <h2 class="fw-bold text-white mt-2">Param Vir Chakra War Heroes</h2>
+        <p class="text-muted mb-0">Learn from the unflinching courage, leadership, and sacrifice of India's greatest warriors.</p>
+      </div>
+      <a href="{{ url_for('main.heroes') }}" class="btn btn-army-outline mt-3 mt-md-0">
+        Visit Hall of Fame <i class="fas fa-arrow-right ms-1"></i>
+      </a>
+    </div>
+
+    <div class="row g-4">
+      {% for hero in heroes %}
+        <div class="col-lg-4 col-md-6">
+          <div class="card-tactical h-100 d-flex flex-column">
+            <img src="{{ hero.image_url }}" alt="{{ hero.name }}" class="hero-card-img">
+            <div class="p-4 flex-grow-1">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge badge-saffron small">{{ hero.award }}</span>
+                <span class="text-warning small fw-bold"><i class="fas fa-crosshairs me-1"></i> {{ hero.year }}</span>
+              </div>
+              <h5 class="fw-bold text-white mb-1">{{ hero.name }}</h5>
+              <div class="text-warning small mb-3">{{ hero.regiment }} • {{ hero.battle }}</div>
+              <p class="text-muted small mb-3">
+                "{{ hero.summary[:130] }}..."
+              </p>
+              {% if hero.quote %}
+                <div class="fst-italic small text-light p-2 rounded mb-3" style="background: rgba(255, 153, 51, 0.1); border-left: 3px solid var(--saffron);">
+                  "{{ hero.quote }}"
+                </div>
+              {% endif %}
+            </div>
+            <div class="p-3 border-top border-secondary bg-dark text-center">
+              <a href="{{ url_for('main.hero_detail', hero_id=hero.id) }}" class="btn btn-sm btn-army-outline w-100">
+                <i class="fas fa-book-open me-1"></i> Read Supreme Citation
+              </a>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Engineering Student Advantage Banner -->
+<section class="py-5">
+  <div class="container">
+    <div class="p-4 p-md-5 rounded-4" style="background: linear-gradient(135deg, #132a1a 0%, #0d1a11 100%); border: 2px solid var(--army-gold);">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <span class="badge badge-saffron text-uppercase mb-2"><i class="fas fa-microchip me-1"></i> Engineering Cadet Special</span>
+          <h2 class="fw-bold text-white">Direct SSB Entry for Engineering Students (No Written Exam!)</h2>
+          <p class="text-light mb-3">
+            Did you know? As a B.E. / B.Tech graduate or final-year student, you are directly eligible for SSB interviews without taking a written exam through entries like <strong>Indian Army TGC</strong>, <strong>SSC Tech (Men &amp; Women)</strong>, and <strong>Indian Navy B.Tech Cadet / SSC</strong>.
+          </p>
+          <div class="d-flex flex-wrap gap-2">
+            <span class="badge bg-dark border border-secondary text-warning p-2"><i class="fas fa-check-circle me-1"></i> Army TGC (Permanent Commission)</span>
+            <span class="badge bg-dark border border-secondary text-info p-2"><i class="fas fa-check-circle me-1"></i> Navy SSC Officer Cadre</span>
+            <span class="badge bg-dark border border-secondary text-success p-2"><i class="fas fa-check-circle me-1"></i> AFCAT Technical (EKT)</span>
+          </div>
+        </div>
+        <div class="col-lg-4 text-center text-lg-end">
+          <a href="{{ url_for('main.eligibility') }}" class="btn btn-lg btn-saffron px-4 py-3">
+            <i class="fas fa-bullseye me-2"></i> Calculate My Engineering Entries
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Mock Test Quick Preview -->
+<section class="py-5" style="background: rgba(10, 19, 12, 0.7);">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-end mb-4">
+      <div>
+        <span class="badge badge-saffron text-uppercase">Timed CBT Exam Simulator</span>
+        <h2 class="fw-bold text-white mt-2">Defence Mock Test Portal</h2>
+        <p class="text-muted mb-0">Evaluate your written examination preparedness with authentic MCQs, countdown timers, and instant answer explanations.</p>
+      </div>
+      <a href="{{ url_for('quiz.list_quizzes') }}" class="btn btn-army-outline mt-3 mt-md-0">
+        All Mock Tests <i class="fas fa-arrow-right ms-1"></i>
+      </a>
+    </div>
+
+    <div class="row g-4">
+      {% for cat in categories %}
+        <div class="col-lg-4 col-md-6">
+          <div class="card-tactical h-100 p-4 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="badge badge-army">{{ cat.force_tag }}</span>
+              <span class="text-warning small fw-bold"><i class="fas fa-clock me-1"></i> {{ cat.duration_minutes }} Mins</span>
+            </div>
+            <h5 class="fw-bold text-white mb-2">{{ cat.title }}</h5>
+            <p class="text-muted small mb-4">{{ cat.description }}</p>
+            <div class="mt-auto">
+              <a href="{{ url_for('quiz.take_quiz', category_id=cat.id) }}" class="btn btn-saffron w-100">
+                <i class="fas fa-play me-1"></i> Launch CBT Exam
+              </a>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

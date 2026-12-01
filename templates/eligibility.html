@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}Defence Eligibility Checker | JAI HIND KI SENA{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="text-center mb-5">
+    <span class="badge badge-saffron text-uppercase">Interactive Assessment Tool</span>
+    <h1 class="fw-bold text-white mt-2">Defence Recruitment Eligibility Checker</h1>
+    <p class="text-muted mx-auto" style="max-width: 680px;">
+      Determine which Indian Army, Navy, and Air Force entry paths you qualify for based on your age, educational degree, gender, and academic score.
+    </p>
+  </div>
+
+  <div class="row g-4 justify-content-center">
+    <!-- Input Form -->
+    <div class="col-lg-5">
+      <div class="card-tactical p-4 h-100">
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <i class="fas fa-sliders fa-lg text-warning"></i>
+          <h4 class="fw-bold text-white mb-0">Cadet Profile Parameters</h4>
+        </div>
+        <p class="text-muted small mb-4">
+          Provide your current age and highest educational qualification to calculate eligible defence entry schemes.
+        </p>
+
+        <form id="eligibilityForm">
+          <div class="mb-3">
+            <label class="form-label text-light small fw-bold">Candidate Age (in Years)</label>
+            <div class="input-group">
+              <span class="input-group-text bg-dark border-secondary text-warning"><i class="fas fa-calendar-alt"></i></span>
+              <input type="number" step="0.5" min="15" max="45" class="form-control bg-dark text-white border-secondary" id="inputAge" value="21.5" required>
+            </div>
+            <div class="form-text text-muted small">E.g., 21.5 years for university graduates or 17 for 10+2 cadets.</div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label text-light small fw-bold">Gender</label>
+            <select class="form-select bg-dark text-white border-secondary" id="inputGender">
+              <option value="male" selected>Male</option>
+              <option value="female">Female</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label text-light small fw-bold">Highest Educational Qualification</label>
+            <select class="form-select bg-dark text-white border-secondary" id="inputEducation">
+              <option value="engineering" selected>B.E. / B.Tech (Engineering Student / Graduate)</option>
+              <option value="any_graduate">Any Non-Tech Graduate (B.A., B.Sc, B.Com, BBA, BCA)</option>
+              <option value="12th_pcm">10+2 with Physics, Chemistry &amp; Mathematics (PCM)</option>
+              <option value="12th_other">10+2 in Arts / Commerce / Biology</option>
+              <option value="post_graduate">Post Graduate (M.Tech, M.Sc, MBA, MA)</option>
+            </select>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label text-light small fw-bold">Academic Aggregate Score (% Marks)</label>
+            <div class="input-group">
+              <span class="input-group-text bg-dark border-secondary text-warning"><i class="fas fa-percent"></i></span>
+              <input type="number" min="40" max="100" class="form-control bg-dark text-white border-secondary" id="inputPercentage" value="68">
+            </div>
+            <div class="form-text text-muted small">Some direct engineering entries require minimum 60% aggregate.</div>
+          </div>
+
+          <button type="submit" class="btn btn-saffron w-100 py-2">
+            <i class="fas fa-search me-2"></i> Calculate Eligible Defence Entries
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Results Panel -->
+    <div class="col-lg-7">
+      <div class="card-tactical p-4 h-100">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div class="d-flex align-items-center gap-2">
+            <i class="fas fa-clipboard-check fa-lg text-success"></i>
+            <h4 class="fw-bold text-white mb-0">Eligible Defence Entry Paths</h4>
+          </div>
+          <span class="badge badge-saffron" id="matchCountBadge">Ready to Evaluate</span>
+        </div>
+
+        <div id="emptyState" class="text-center py-5">
+          <i class="fas fa-id-card-clip fa-4x text-muted mb-3" style="opacity: 0.4;"></i>
+          <h5 class="text-light">Select your criteria on the left</h5>
+          <p class="text-muted small mx-auto" style="max-width: 380px;">
+            Click <strong>"Calculate Eligible Defence Entries"</strong> to see commission entries, training academies, and whether a written exam or direct SSB applies to you.
+          </p>
+        </div>
+
+        <div id="eligibilityResults" class="d-none">
+          <div class="row g-3" id="entriesList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/eligibility.js') }}"></script>
+{% endblock %}

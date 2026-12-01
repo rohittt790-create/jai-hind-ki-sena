@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 360" width="100%" height="100%">
+  <defs>
+    <linearGradient id="banaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#193322"/>
+      <stop offset="100%" stop-color="#08140c"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="360" rx="12" fill="url(#banaGrad)"/>
+  <rect x="8" y="8" width="284" height="344" rx="8" fill="none" stroke="#FF9933" stroke-width="2" stroke-opacity="0.4"/>
+  
+  <!-- Snow glacier peaks -->
+  <polygon points="10,190 70,110 130,160 190,95 240,150 290,120 290,260 10,260" fill="#e8f4f8" opacity="0.25"/>
+  <text x="150" y="65" fill="#c5a059" font-family="Arial, sans-serif" font-size="11" font-weight="bold" letter-spacing="2" text-anchor="middle">SIACHEN GLACIER • 21,153 FT</text>
+
+  <!-- High-altitude balaclava / fur cap & officer -->
+  <circle cx="150" cy="115" r="50" fill="#1b2e21"/>
+  <ellipse cx="150" cy="100" rx="52" ry="40" fill="#2d4734"/>
+  <!-- Fur Trim -->
+  <path d="M 98 115 Q 150 135 202 115" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.8"/>
+  <!-- Face tone -->
+  <circle cx="150" cy="125" r="34" fill="#9e7b5b"/>
+  <!-- Moustache -->
+  <path d="M 130 138 Q 150 148 170 138" stroke="#1b1c1a" stroke-width="3" fill="none"/>
+  <!-- Heavy Extreme Cold Weather Parka Uniform -->
+  <path d="M 40 250 L 80 165 L 140 180 L 150 200 L 160 180 L 220 165 L 260 250 Z" fill="#243d2a"/>
+  <!-- Parka Fur Hood edge -->
+  <path d="M 80 165 Q 150 210 220 165" stroke="#E0E0E0" stroke-width="8" fill="none"/>
+
+  <!-- PVC Ribbon Bar -->
+  <rect x="110" y="255" width="80" height="16" rx="2" fill="#581845" stroke="#d4af37" stroke-width="1"/>
+  <circle cx="150" cy="263" r="4" fill="#d4af37"/>
+
+  <!-- Plaque Title -->
+  <rect x="20" y="290" width="260" height="50" rx="6" fill="#0c170e" stroke="#c5a059" stroke-width="1.5"/>
+  <text x="150" y="312" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="bold" font-size="14" text-anchor="middle">SUB. MAJ. BANA SINGH</text>
+  <text x="150" y="330" fill="#FF9933" font-family="Arial, sans-serif" font-weight="bold" font-size="11" text-anchor="middle">PARAM VIR CHAKRA • BANA POST</text>
+</svg>

@@ -1,0 +1,271 @@
+{% extends "base.html" %}
+
+{% block title %}Indian Armed Forces Wings, Ranks &amp; Commands | JAI HIND KI SENA{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="text-center mb-5">
+    <span class="badge badge-saffron text-uppercase">Supreme Armed Forces of Bharat</span>
+    <h1 class="fw-bold text-white mt-2">Indian Armed Forces Structure &amp; Ranks</h1>
+    <p class="text-muted mx-auto" style="max-width: 700px;">
+      Explore the command organization, operational roles, officer rank equivalency hierarchy, and premier training academies of the Indian Army, Indian Navy, and Indian Air Force.
+    </p>
+  </div>
+
+  <!-- Force Switcher Tabs -->
+  <ul class="nav nav-pills justify-content-center mb-4" id="forcesTab" role="tablist">
+    <li class="nav-item me-2" role="presentation">
+      <button class="nav-link {% if current_tab == 'army' %}active{% endif %} btn-army-outline px-4 py-2" id="army-tab" data-bs-toggle="pill" data-bs-target="#army" type="button" role="tab">
+        <i class="fas fa-person-rifle me-2"></i> Indian Army
+      </button>
+    </li>
+    <li class="nav-item me-2" role="presentation">
+      <button class="nav-link {% if current_tab == 'navy' %}active{% endif %} btn-army-outline px-4 py-2" id="navy-tab" data-bs-toggle="pill" data-bs-target="#navy" type="button" role="tab">
+        <i class="fas fa-ship me-2"></i> Indian Navy
+      </button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link {% if current_tab == 'airforce' %}active{% endif %} btn-army-outline px-4 py-2" id="airforce-tab" data-bs-toggle="pill" data-bs-target="#airforce" type="button" role="tab">
+        <i class="fas fa-plane-up me-2"></i> Indian Air Force
+      </button>
+    </li>
+  </ul>
+
+  <div class="tab-content" id="forcesTabContent">
+    <!-- 1. INDIAN ARMY TAB -->
+    <div class="tab-pane fade {% if current_tab == 'army' %}show active{% endif %}" id="army" role="tabpanel">
+      <div class="row g-4 mb-4">
+        <div class="col-lg-8">
+          <div class="card-tactical p-4 h-100">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <span class="badge badge-army fs-6"><i class="fas fa-shield-halved me-1"></i> Land Component</span>
+              <span class="text-warning fw-bold">Motto: "सेवा परमो धर्मः" (Service Before Self)</span>
+            </div>
+            <h3 class="fw-bold text-white mb-2">The Indian Army (भारतीय थलसेना)</h3>
+            <p class="text-light">
+              The Indian Army is the principal land-based component of the Indian Armed Forces. The President of India is the Supreme Commander, and professional command is exercised by the Chief of Army Staff (COAS). With over 1.2 million active personnel, it is battle-tested across snow-capped Himalayan heights, dense jungle terrain, riverine delta, and arid deserts.
+            </p>
+            <h5 class="fw-bold text-warning mt-4 mb-2"><i class="fas fa-sitemap me-2"></i> Operational Commands (7 Commands)</h5>
+            <div class="row g-2 small text-light">
+              <div class="col-md-6"><i class="fas fa-crosshairs text-success me-2"></i><strong>Northern Command:</strong> Udhampur (J&amp;K, Ladakh)</div>
+              <div class="col-md-6"><i class="fas fa-crosshairs text-success me-2"></i><strong>Western Command:</strong> Chandimandir (Punjab, Haryana)</div>
+              <div class="col-md-6"><i class="fas fa-crosshairs text-success me-2"></i><strong>Eastern Command:</strong> Kolkata (North East, LAC)</div>
+              <div class="col-md-6"><i class="fas fa-crosshairs text-success me-2"></i><strong>Southern Command:</strong> Pune (Rajasthan, Gujarat, South)</div>
+              <div class="col-md-6"><i class="fas fa-crosshairs text-success me-2"></i><strong>Central Command:</strong> Lucknow</div>
+              <div class="col-md-6"><i class="fas fa-crosshairs text-success me-2"></i><strong>South Western Command:</strong> Jaipur</div>
+              <div class="col-md-12"><i class="fas fa-crosshairs text-success me-2"></i><strong>Army Training Command (ARTRAC):</strong> Shimla</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="card-tactical p-4 h-100">
+            <h5 class="fw-bold text-warning mb-3"><i class="fas fa-university me-2"></i> Officer Academies</h5>
+            <ul class="list-unstyled small text-light mb-4">
+              <li class="mb-3">
+                <strong class="text-white">National Defence Academy (NDA), Pune</strong><br>
+                <span class="text-muted">3-year joint services training for 10+2 cadets.</span>
+              </li>
+              <li class="mb-3">
+                <strong class="text-white">Indian Military Academy (IMA), Dehradun</strong><br>
+                <span class="text-muted">Direct entry for CDS, TGC, and University graduates.</span>
+              </li>
+              <li class="mb-3">
+                <strong class="text-white">Officers Training Academy (OTA), Chennai</strong><br>
+                <span class="text-muted">Short Service Commission (SSC) training for men and women.</span>
+              </li>
+            </ul>
+            <div class="p-3 rounded bg-dark border border-secondary">
+              <div class="text-warning fw-bold small mb-1"><i class="fas fa-bolt me-1"></i> Key Weapon Systems</div>
+              <div class="small text-muted">Arjun Mk1A MBT, T-90 Bhishma, K9 Vajra-T Howitzer, Pinaka Multi-barrel Rocket System, BrahMos supersonic cruise missile.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. INDIAN NAVY TAB -->
+    <div class="tab-pane fade {% if current_tab == 'navy' %}show active{% endif %}" id="navy" role="tabpanel">
+      <div class="row g-4 mb-4">
+        <div class="col-lg-8">
+          <div class="card-tactical p-4 h-100">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <span class="badge badge-navy fs-6"><i class="fas fa-anchor me-1"></i> Maritime Domain</span>
+              <span class="text-info fw-bold">Motto: "शं नो वरुणः" (May the Lord of Oceans be Auspicious)</span>
+            </div>
+            <h3 class="fw-bold text-white mb-2">The Indian Navy (भारतीय नौसेना)</h3>
+            <p class="text-light">
+              The Indian Navy is the maritime branch of the Indian Armed Forces, safeguarding India's 7,516 km coastline and maritime trade lanes. Headed by the Chief of the Naval Staff (CNS), the Navy operates indigenous aircraft carriers, guided-missile stealth destroyers, nuclear submarines (SSBNs), and naval aviation squadrons.
+            </p>
+            <h5 class="fw-bold text-info mt-4 mb-2"><i class="fas fa-sitemap me-2"></i> Naval Commands</h5>
+            <div class="row g-2 small text-light">
+              <div class="col-md-6"><i class="fas fa-compass text-info me-2"></i><strong>Western Naval Command:</strong> Mumbai (HQ)</div>
+              <div class="col-md-6"><i class="fas fa-compass text-info me-2"></i><strong>Eastern Naval Command:</strong> Visakhapatnam (HQ)</div>
+              <div class="col-md-6"><i class="fas fa-compass text-info me-2"></i><strong>Southern Naval Command (Training):</strong> Kochi (HQ)</div>
+              <div class="col-md-6"><i class="fas fa-compass text-info me-2"></i><strong>Tri-Services Command (ANC):</strong> Port Blair</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="card-tactical p-4 h-100">
+            <h5 class="fw-bold text-info mb-3"><i class="fas fa-university me-2"></i> Naval Academies</h5>
+            <ul class="list-unstyled small text-light mb-4">
+              <li class="mb-3">
+                <strong class="text-white">Indian Naval Academy (INA), Ezhimala</strong><br>
+                <span class="text-muted">Premier officer training academy nestled in Kannur, Kerala.</span>
+              </li>
+              <li class="mb-3">
+                <strong class="text-white">INS Shivaji (Lonavala)</strong><br>
+                <span class="text-muted">Center of Excellence for Naval Marine Engineering.</span>
+              </li>
+              <li class="mb-3">
+                <strong class="text-white">INS Valsura (Jamnagar)</strong><br>
+                <span class="text-muted">Electrical, Cyber &amp; Weapon Technology training.</span>
+              </li>
+            </ul>
+            <div class="p-3 rounded bg-dark border border-secondary">
+              <div class="text-info fw-bold small mb-1"><i class="fas fa-bolt me-1"></i> Key Naval Platforms</div>
+              <div class="small text-muted">INS Vikrant (Indigenous Carrier), INS Vikramaditya, INS Arihant SSBN, INS Visakhapatnam P15B Destroyers, Kalvari-class Submarines.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. INDIAN AIR FORCE TAB -->
+    <div class="tab-pane fade {% if current_tab == 'airforce' %}show active{% endif %}" id="airforce" role="tabpanel">
+      <div class="row g-4 mb-4">
+        <div class="col-lg-8">
+          <div class="card-tactical p-4 h-100">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <span class="badge badge-airforce fs-6"><i class="fas fa-jet-fighter me-1"></i> Aerospace Superiority</span>
+              <span class="text-primary fw-bold">Motto: "नभः स्पृशं दीप्तम्" (Touch the Sky with Glory)</span>
+            </div>
+            <h3 class="fw-bold text-white mb-2">The Indian Air Force (भारतीय वायु सेना)</h3>
+            <p class="text-light">
+              Ranked among the most capable air arms globally, the IAF secures Indian airspace and conducts strategic aerial warfare. Guided by the Chief of the Air Staff (CAS), the IAF operates multirole fighters, heavy airlifters, attack helicopters, and multi-layered air defence missile networks.
+            </p>
+            <h5 class="fw-bold text-light mt-4 mb-2"><i class="fas fa-sitemap me-2"></i> Operational &amp; Functional Commands</h5>
+            <div class="row g-2 small text-light">
+              <div class="col-md-6"><i class="fas fa-paper-plane text-warning me-2"></i><strong>Western Air Command:</strong> New Delhi</div>
+              <div class="col-md-6"><i class="fas fa-paper-plane text-warning me-2"></i><strong>South Western Air Command:</strong> Gandhinagar</div>
+              <div class="col-md-6"><i class="fas fa-paper-plane text-warning me-2"></i><strong>Eastern Air Command:</strong> Shillong</div>
+              <div class="col-md-6"><i class="fas fa-paper-plane text-warning me-2"></i><strong>Central Air Command:</strong> Prayagraj</div>
+              <div class="col-md-6"><i class="fas fa-paper-plane text-warning me-2"></i><strong>Southern Air Command:</strong> Thiruvananthapuram</div>
+              <div class="col-md-6"><i class="fas fa-paper-plane text-warning me-2"></i><strong>Training Command:</strong> Bengaluru</div>
+              <div class="col-md-12"><i class="fas fa-paper-plane text-warning me-2"></i><strong>Maintenance Command:</strong> Nagpur</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="card-tactical p-4 h-100">
+            <h5 class="fw-bold text-light mb-3"><i class="fas fa-university me-2"></i> IAF Academies</h5>
+            <ul class="list-unstyled small text-light mb-4">
+              <li class="mb-3">
+                <strong class="text-white">Air Force Academy (AFA), Dundigal</strong><br>
+                <span class="text-muted">Home of the Flying Cadets and Ground Duty Officers near Hyderabad.</span>
+              </li>
+              <li class="mb-3">
+                <strong class="text-white">Air Force Technical College (AFTC), Bengaluru</strong><br>
+                <span class="text-muted">Training aeronautical engineers in mechanical &amp; electronics.</span>
+              </li>
+            </ul>
+            <div class="p-3 rounded bg-dark border border-secondary">
+              <div class="text-warning fw-bold small mb-1"><i class="fas fa-bolt me-1"></i> Key Aerospace Fleets</div>
+              <div class="small text-muted">Dassault Rafale, Su-30MKI, HAL Tejas Mk1A, Mirage 2000, C-17 Globemaster, Apache AH-64E, Chinook, S-400 Triumf.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OFFICER RANK EQUIVALENCY TABLE -->
+  <div class="card-tactical p-4 mt-5">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <div>
+        <span class="badge badge-saffron text-uppercase">Hierarchy of Honour</span>
+        <h3 class="fw-bold text-white mt-1">Equivalent Commissioned Officer Ranks</h3>
+      </div>
+      <span class="badge bg-dark border border-secondary text-warning">Commissioned Hierarchy</span>
+    </div>
+    
+    <div class="table-responsive">
+      <table class="table table-tactical table-hover">
+        <thead>
+          <tr>
+            <th>Tier / Hierarchy</th>
+            <th><i class="fas fa-shield-alt text-success me-1"></i> Indian Army</th>
+            <th><i class="fas fa-anchor text-info me-1"></i> Indian Navy</th>
+            <th><i class="fas fa-plane text-primary me-1"></i> Indian Air Force</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="fw-bold text-warning">Junior Officer (Starting)</td>
+            <td>Lieutenant (2 Stars)</td>
+            <td>Sub-Lieutenant</td>
+            <td>Flying Officer</td>
+          </tr>
+          <tr>
+            <td class="fw-bold text-warning">Junior Officer</td>
+            <td>Captain (3 Stars)</td>
+            <td>Lieutenant</td>
+            <td>Flight Lieutenant</td>
+          </tr>
+          <tr>
+            <td class="fw-bold text-warning">Company Commander</td>
+            <td>Major (Ashoka Lion)</td>
+            <td>Lieutenant Commander</td>
+            <td>Squadron Leader</td>
+          </tr>
+          <tr>
+            <td class="fw-bold text-warning">Battalion 2IC</td>
+            <td>Lieutenant Colonel</td>
+            <td>Commander</td>
+            <td>Wing Commander</td>
+          </tr>
+          <tr>
+            <td class="fw-bold text-warning">Battalion Commander (CO)</td>
+            <td>Colonel</td>
+            <td>Captain</td>
+            <td>Group Captain</td>
+          </tr>
+          <tr>
+            <td class="fw-bold text-warning">Brigade Commander</td>
+            <td>Brigadier (1 Star)</td>
+            <td>Commodore (1 Star)</td>
+            <td>Air Commodore (1 Star)</td>
+          </tr>
+          <tr>
+            <td class="fw-bold text-warning">Division Commander</td>
+            <td>Major General (2 Stars)</td>
+            <td>Rear Admiral (2 Stars)</td>
+            <td>Air Vice Marshal (2 Stars)</td>
+          </tr>
+          <tr>
+            <td class="fw-bold text-warning">Corps / Army Commander</td>
+            <td>Lieutenant General (3 Stars)</td>
+            <td>Vice Admiral (3 Stars)</td>
+            <td>Air Marshal (3 Stars)</td>
+          </tr>
+          <tr>
+            <td class="fw-bold text-warning">Chief of Service Staff</td>
+            <td>General (4 Stars - COAS)</td>
+            <td>Admiral (4 Stars - CNS)</td>
+            <td>Air Chief Marshal (4 Stars - CAS)</td>
+          </tr>
+          <tr class="table-dark">
+            <td class="fw-bold text-danger">Ceremonial 5-Star Rank</td>
+            <td>Field Marshal (SHFJ Manekshaw, KM Cariappa)</td>
+            <td>Admiral of the Fleet</td>
+            <td>Marshal of the IAF (Arjan Singh)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

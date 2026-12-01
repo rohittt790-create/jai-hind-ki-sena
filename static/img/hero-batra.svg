@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 360" width="100%" height="100%">
+  <defs>
+    <linearGradient id="batraGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#142c1a"/>
+      <stop offset="100%" stop-color="#071009"/>
+    </linearGradient>
+    <linearGradient id="pvcGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="100%" stop-color="#FF8F00"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="360" rx="12" fill="url(#batraGrad)"/>
+  <rect x="8" y="8" width="284" height="344" rx="8" fill="none" stroke="#FF9933" stroke-width="2" stroke-opacity="0.4"/>
+  
+  <!-- Kargil Mountain Peak Silhouette behind -->
+  <polygon points="20,180 80,120 150,150 220,110 280,170 280,260 20,260" fill="#1b3622" opacity="0.4"/>
+  <text x="150" y="70" fill="#c5a059" font-family="Arial, sans-serif" font-size="11" font-weight="bold" letter-spacing="2" text-anchor="middle">POINT 5140 &amp; 4875</text>
+
+  <!-- Officer Silhouette with Olive Green Camo Helmet -->
+  <circle cx="150" cy="115" r="50" fill="#2d5236"/>
+  <!-- Combat Helmet -->
+  <ellipse cx="150" cy="95" rx="55" ry="35" fill="#223a26"/>
+  <path d="M 95 95 Q 150 115 205 95" stroke="#111f14" stroke-width="4" fill="none"/>
+  <!-- Face tone -->
+  <circle cx="150" cy="125" r="36" fill="#a48060"/>
+  <!-- Friendly, determined smile -->
+  <path d="M 135 140 Q 150 150 165 140" stroke="#1b1c1a" stroke-width="2" fill="none"/>
+  <!-- Combat Camouflage Uniform -->
+  <path d="M 45 250 L 90 170 L 140 185 L 150 205 L 160 185 L 210 170 L 255 250 Z" fill="#29442e"/>
+  <!-- Camo patches -->
+  <ellipse cx="100" cy="210" rx="15" ry="8" fill="#182c1b"/>
+  <ellipse cx="190" cy="215" rx="18" ry="10" fill="#3b5e40"/>
+  <ellipse cx="150" cy="235" rx="20" ry="8" fill="#182c1b"/>
+
+  <!-- Captain rank 3 Stars on shoulders -->
+  <circle cx="85" cy="195" r="3" fill="#d4af37"/>
+  <circle cx="75" cy="205" r="3" fill="#d4af37"/>
+  <circle cx="65" cy="215" r="3" fill="#d4af37"/>
+
+  <!-- PVC Ribbon Bar -->
+  <rect x="110" y="255" width="80" height="16" rx="2" fill="#581845" stroke="#d4af37" stroke-width="1"/>
+  <circle cx="150" cy="263" r="4" fill="#d4af37"/>
+
+  <!-- Plaque Title -->
+  <rect x="20" y="290" width="260" height="50" rx="6" fill="#0c170e" stroke="#c5a059" stroke-width="1.5"/>
+  <text x="150" y="312" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="bold" font-size="14" text-anchor="middle">CAPT. VIKRAM BATRA</text>
+  <text x="150" y="330" fill="#FF9933" font-family="Arial, sans-serif" font-weight="bold" font-size="11" text-anchor="middle">"SHERSHAH" • PARAM VIR CHAKRA</text>
+</svg>

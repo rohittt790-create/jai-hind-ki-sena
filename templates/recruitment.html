@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}Official Defence Recruitment Notices &amp; Entries | JAI HIND KI SENA{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="text-center mb-5">
+    <span class="badge badge-saffron text-uppercase">Defence Career Bulletin</span>
+    <h1 class="fw-bold text-white mt-2">Defence Recruitment Notifications &amp; Entry Paths</h1>
+    <p class="text-muted mx-auto" style="max-width: 720px;">
+      Comprehensive directory of officer and cadet entries across UPSC, Indian Army, Indian Navy, and Indian Air Force. Every entry links directly to its official government portal.
+    </p>
+  </div>
+
+  <!-- Mandatory Verification Notice -->
+  <div class="alert alert-dark border-secondary p-3 mb-4 d-flex align-items-center gap-3" style="background: rgba(255, 153, 51, 0.08); border-left: 4px solid var(--saffron) !important;">
+    <i class="fas fa-certificate fa-2x text-warning"></i>
+    <div class="small text-light">
+      <strong class="text-warning">Official Verification Advisory:</strong>
+      All defence aspirants are advised that recruitment notifications, dates, and vacancies are published in the official Gazette of India and official portals (<strong>joinindianarmy.nic.in</strong>, <strong>joinindiannavy.gov.in</strong>, <strong>careerindianairforce.cdac.in</strong>, <strong>upsc.gov.in</strong>). Never pay money to unauthorized recruitment touts.
+    </div>
+  </div>
+
+  <!-- Filter Buttons -->
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+    <div class="btn-group" role="group">
+      <a href="{{ url_for('main.recruitment', branch='all') }}" class="btn btn-sm {% if selected_branch == 'all' %}btn-saffron{% else %}btn-army-outline{% endif %}">
+        All Notifications
+      </a>
+      <a href="{{ url_for('main.recruitment', branch='Army') }}" class="btn btn-sm {% if selected_branch == 'Army' %}btn-saffron{% else %}btn-army-outline{% endif %}">
+        Indian Army
+      </a>
+      <a href="{{ url_for('main.recruitment', branch='Navy') }}" class="btn btn-sm {% if selected_branch == 'Navy' %}btn-saffron{% else %}btn-army-outline{% endif %}">
+        Indian Navy
+      </a>
+      <a href="{{ url_for('main.recruitment', branch='Air Force') }}" class="btn btn-sm {% if selected_branch == 'Air Force' %}btn-saffron{% else %}btn-army-outline{% endif %}">
+        Air Force
+      </a>
+    </div>
+
+    <a href="{{ url_for('main.eligibility') }}" class="btn btn-sm btn-army-outline">
+      <i class="fas fa-calculator me-1"></i> Interactive Eligibility Checker
+    </a>
+  </div>
+
+  <!-- Notices Grid -->
+  <div class="row g-4">
+    {% for notice in notices %}
+      <div class="col-lg-6">
+        <div class="card-tactical h-100 p-4 d-flex flex-column">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <span class="badge {% if notice.status == 'Active' %}bg-success{% else %}bg-warning text-dark{% endif %}">
+              <i class="fas fa-circle me-1 small"></i> {{ notice.status }}
+            </span>
+            <span class="badge bg-dark border border-secondary text-light">{{ notice.notification_type }}</span>
+          </div>
+
+          <h4 class="fw-bold text-white mb-2">{{ notice.title }}</h4>
+          <div class="mb-3">
+            <span class="badge badge-army me-1">{{ notice.force_branch }}</span>
+            <span class="badge bg-dark border border-secondary text-warning">{{ notice.entry_name }}</span>
+          </div>
+
+          <p class="text-light small mb-3">
+            {{ notice.description }}
+          </p>
+
+          <div class="bg-dark p-3 rounded mb-3 border border-secondary">
+            <div class="row g-2 small">
+              <div class="col-6">
+                <span class="text-muted d-block">Eligible Age Range:</span>
+                <span class="fw-bold text-warning">{{ notice.age_min }} to {{ notice.age_max }} Years</span>
+              </div>
+              <div class="col-6">
+                <span class="text-muted d-block">Education:</span>
+                <span class="fw-bold text-white">{{ notice.qualification }}</span>
+              </div>
+              {% if notice.application_start and notice.application_end %}
+                <div class="col-12 mt-2 pt-2 border-top border-secondary">
+                  <span class="text-muted">Application Window:</span>
+                  <span class="text-light ms-1">{{ notice.application_start }} to {{ notice.application_end }}</span>
+                </div>
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="mt-auto pt-2 d-flex gap-2">
+            <a href="{{ notice.official_link }}" target="_blank" rel="noopener noreferrer" class="btn btn-saffron flex-grow-1">
+              <i class="fas fa-external-link-alt me-1"></i> Official Portal Link
+            </a>
+            <a href="{{ url_for('main.eligibility') }}" class="btn btn-army-outline" title="Check your eligibility for this exam">
+              <i class="fas fa-check-double"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    {% else %}
+      <div class="col-12 text-center py-5">
+        <h4 class="text-muted">No recruitment notices match the chosen filter.</h4>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

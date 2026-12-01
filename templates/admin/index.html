@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+
+{% block title %}Headquarters Command Console | JAI HIND KI SENA 🇮🇳{% endblock %}
+
+{% block content %}
+<div class="dashboard-container container">
+  
+  <!-- Headquarters Banner -->
+  <div class="card-tactical p-4 mb-4 border-warning">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div>
+        <div class="d-flex align-items-center gap-2 mb-1">
+          <span class="badge bg-danger text-uppercase px-3 py-1">HQ Command Console</span>
+          <span class="text-muted small">Restricted Officer Access</span>
+        </div>
+        <h3 class="fw-bold text-white mb-1">Central Defence Portal Command Center</h3>
+        <p class="text-muted small mb-0">Manage aspirants, recruitment notifications, PVC Hall of Fame citations, and mock CBT question bank.</p>
+      </div>
+
+      <div class="d-flex flex-wrap gap-2">
+        <a href="{{ url_for('admin.users_list') }}" class="btn btn-sm btn-army-outline">
+          <i class="fas fa-users-gear me-1"></i> Cadets ({{ user_count }})
+        </a>
+        <a href="{{ url_for('admin.notices_list') }}" class="btn btn-sm btn-army-outline">
+          <i class="fas fa-bullhorn me-1"></i> Notices ({{ notice_count }})
+        </a>
+        <a href="{{ url_for('admin.heroes_list') }}" class="btn btn-sm btn-army-outline">
+          <i class="fas fa-medal me-1"></i> War Heroes ({{ hero_count }})
+        </a>
+        <a href="{{ url_for('admin.questions_list') }}" class="btn btn-sm btn-saffron">
+          <i class="fas fa-question-circle me-1"></i> Question Bank ({{ question_count }})
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Operational Statistics Grid -->
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-md-4 col-lg-2">
+      <div class="metric-card p-3">
+        <div class="metric-icon-box icon-orange" style="width: 44px; height: 44px; font-size: 1.2rem;">
+          <i class="fas fa-users"></i>
+        </div>
+        <div>
+          <h5 class="fw-bold text-white mb-0">{{ user_count }}</h5>
+          <small class="text-muted text-uppercase" style="font-size: 0.68rem;">Cadets</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-4 col-lg-2">
+      <div class="metric-card p-3">
+        <div class="metric-icon-box icon-blue" style="width: 44px; height: 44px; font-size: 1.2rem;">
+          <i class="fas fa-bullhorn"></i>
+        </div>
+        <div>
+          <h5 class="fw-bold text-white mb-0">{{ notice_count }}</h5>
+          <small class="text-muted text-uppercase" style="font-size: 0.68rem;">Notices</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-4 col-lg-2">
+      <div class="metric-card p-3">
+        <div class="metric-icon-box icon-gold" style="width: 44px; height: 44px; font-size: 1.2rem;">
+          <i class="fas fa-medal"></i>
+        </div>
+        <div>
+          <h5 class="fw-bold text-white mb-0">{{ hero_count }}</h5>
+          <small class="text-muted text-uppercase" style="font-size: 0.68rem;">Heroes</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-4 col-lg-2">
+      <div class="metric-card p-3">
+        <div class="metric-icon-box icon-green" style="width: 44px; height: 44px; font-size: 1.2rem;">
+          <i class="fas fa-database"></i>
+        </div>
+        <div>
+          <h5 class="fw-bold text-white mb-0">{{ question_count }}</h5>
+          <small class="text-muted text-uppercase" style="font-size: 0.68rem;">MCQ Bank</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-4 col-lg-2">
+      <div class="metric-card p-3">
+        <div class="metric-icon-box icon-orange" style="width: 44px; height: 44px; font-size: 1.2rem;">
+          <i class="fas fa-file-signature"></i>
+        </div>
+        <div>
+          <h5 class="fw-bold text-white mb-0">{{ attempt_count }}</h5>
+          <small class="text-muted text-uppercase" style="font-size: 0.68rem;">Attempts</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-4 col-lg-2">
+      <div class="metric-card p-3">
+        <div class="metric-icon-box icon-gold" style="width: 44px; height: 44px; font-size: 1.2rem;">
+          <i class="fas fa-chart-line"></i>
+        </div>
+        <div>
+          <h5 class="fw-bold text-white mb-0">{{ avg_score }}%</h5>
+          <small class="text-muted text-uppercase" style="font-size: 0.68rem;">Avg Score</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Tables Row -->
+  <div class="row g-4">
+    <!-- Recent Users -->
+    <div class="col-lg-6">
+      <div class="card-tactical p-4 h-100">
+        <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom border-secondary">
+          <h6 class="fw-bold text-white text-uppercase mb-0">
+            <i class="fas fa-user-plus text-warning me-2"></i> Recently Enrolled Cadets
+          </h6>
+          <a href="{{ url_for('admin.users_list') }}" class="btn btn-sm btn-outline-light">View All</a>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-tactical table-hover small">
+            <thead>
+              <tr class="text-muted border-secondary">
+                <th>Name</th>
+                <th>Target Entry</th>
+                <th>Role</th>
+                <th>Physical / Written</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for u in recent_users %}
+              <tr>
+                <td>
+                  <strong class="text-white">{{ u.name }}</strong>
+                  <div class="text-muted" style="font-size: 0.75rem;">{{ u.email }}</div>
+                </td>
+                <td><span class="badge bg-dark border border-secondary text-warning">{{ u.target_entry }}</span></td>
+                <td>
+                  <span class="badge {% if u.role == 'admin' %}bg-danger{% else %}bg-success{% endif %}">
+                    {{ u.role }}
+                  </span>
+                </td>
+                <td>{{ u.physical_score or 0 }} / {{ u.written_prep_percent or 0 }}%</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Test Attempts -->
+    <div class="col-lg-6">
+      <div class="card-tactical p-4 h-100">
+        <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom border-secondary">
+          <h6 class="fw-bold text-white text-uppercase mb-0">
+            <i class="fas fa-check-to-slot text-warning me-2"></i> Recent Test Attempts
+          </h6>
+          <a href="{{ url_for('admin.questions_list') }}" class="btn btn-sm btn-outline-light">MCQ Bank</a>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-tactical table-hover small">
+            <thead>
+              <tr class="text-muted border-secondary">
+                <th>Cadet</th>
+                <th>Mock Test</th>
+                <th>Score</th>
+                <th>Percentage</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for a in recent_attempts %}
+              <tr>
+                <td class="text-white fw-semibold">{{ a.user_name }}</td>
+                <td class="text-truncate" style="max-width: 140px;">{{ a.category_title }}</td>
+                <td>{{ a.score }}/{{ a.total_marks }}</td>
+                <td>
+                  <span class="badge {% if a.percentage >= 70 %}bg-success{% elif a.percentage >= 50 %}bg-warning text-dark{% else %}bg-danger{% endif %}">
+                    {{ a.percentage }}%
+                  </span>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

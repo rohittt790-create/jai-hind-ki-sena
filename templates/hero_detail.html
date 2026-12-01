@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}{{ hero.name }} | Param Vir Chakra Citation | JAI HIND KI SENA{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="mb-4">
+    <a href="{{ url_for('main.heroes') }}" class="btn btn-sm btn-army-outline">
+      <i class="fas fa-arrow-left me-1"></i> Back to Hall of Fame
+    </a>
+  </div>
+
+  <div class="row g-4">
+    <!-- Hero Portrait and Meta -->
+    <div class="col-lg-4">
+      <div class="card-tactical p-3 text-center mb-4">
+        <img src="{{ hero.image_url }}" alt="{{ hero.name }}" class="img-fluid rounded mb-3" style="max-height: 380px; width: 100%; object-fit: cover; object-position: top center;" onerror="this.onerror=null; this.src='/static/img/army-crest.svg';">
+        <span class="badge badge-saffron fs-6 mb-2">{{ hero.award }}</span>
+        <h3 class="fw-bold text-white mb-1">{{ hero.name }}</h3>
+        <div class="text-warning fw-semibold mb-2">{{ hero.rank_title }} • {{ hero.regiment }}</div>
+        <div class="small text-muted">{{ hero.service_branch }} • Year {{ hero.year }}</div>
+      </div>
+
+      <!-- Quick Battlefield Facts -->
+      <div class="card-tactical p-4">
+        <h5 class="fw-bold text-warning mb-3"><i class="fas fa-flag me-2"></i> Action Details</h5>
+        <ul class="list-unstyled small text-light mb-0">
+          <li class="mb-2"><strong class="text-muted">Campaign/Battle:</strong> {{ hero.battle }}</li>
+          <li class="mb-2"><strong class="text-muted">Regiment/Squadron:</strong> {{ hero.regiment }}</li>
+          <li class="mb-2"><strong class="text-muted">Service Branch:</strong> {{ hero.service_branch }}</li>
+          <li><strong class="text-muted">Citation Year:</strong> {{ hero.year }}</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Official Military Citation and Biography -->
+    <div class="col-lg-8">
+      <div class="card-tactical p-4 p-md-5 mb-4">
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <i class="fas fa-certificate fa-lg text-warning"></i>
+          <span class="badge badge-army text-uppercase">Supreme Military Citation</span>
+        </div>
+        <h2 class="fw-bold text-white mb-3">The Conspicuous Gallantry of {{ hero.name }}</h2>
+
+        {% if hero.quote %}
+          <div class="p-3 rounded mb-4" style="background: rgba(255, 153, 51, 0.12); border-left: 4px solid var(--saffron);">
+            <div class="fs-5 fst-italic text-warning">
+              "{{ hero.quote }}"
+            </div>
+            <div class="text-end text-muted small mt-1">— {{ hero.name }}</div>
+          </div>
+        {% endif %}
+
+        <h5 class="fw-bold text-warning mt-4 mb-2"><i class="fas fa-scroll me-2"></i> Official Military Citation Text</h5>
+        <div class="p-4 rounded mb-4 text-light leading-relaxed" style="background: rgba(10, 19, 12, 0.8); border: 1px solid var(--card-border); font-size: 1.05rem; line-height: 1.8;">
+          {{ hero.citation }}
+        </div>
+
+        <h5 class="fw-bold text-warning mt-4 mb-2"><i class="fas fa-shield-alt me-2"></i> Historical Legacy &amp; Summary</h5>
+        <p class="text-light leading-relaxed">
+          {{ hero.summary }}
+        </p>
+      </div>
+
+      <!-- Other Honoured Heroes Carousel/Cards -->
+      {% if other_heroes %}
+        <div class="card-tactical p-4">
+          <h5 class="fw-bold text-warning mb-3"><i class="fas fa-users-viewfinder me-2"></i> More Param Vir Chakra Legends</h5>
+          <div class="row g-3">
+            {% for oh in other_heroes %}
+              <div class="col-md-4">
+                <a href="{{ url_for('main.hero_detail', hero_id=oh.id) }}" class="text-decoration-none">
+                  <div class="p-2 rounded bg-dark border border-secondary text-center h-100 hover-card">
+                    <img src="{{ oh.image_url }}" alt="{{ oh.name }}" style="height: 100px; width: 100%; object-fit: cover;" class="rounded mb-2">
+                    <h6 class="fw-bold text-white mb-0 small text-truncate">{{ oh.name }}</h6>
+                    <small class="text-warning">{{ oh.rank_title }}</small>
+                  </div>
+                </a>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

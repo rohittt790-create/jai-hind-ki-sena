@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 360" width="100%" height="100%">
+  <defs>
+    <linearGradient id="sekhonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#122736"/>
+      <stop offset="100%" stop-color="#06121c"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="360" rx="12" fill="url(#sekhonGrad)"/>
+  <rect x="8" y="8" width="284" height="344" rx="8" fill="none" stroke="#FF9933" stroke-width="2" stroke-opacity="0.4"/>
+  
+  <!-- Jet Contrail / Gnat fighter in sky -->
+  <path d="M 30 180 Q 150 110 270 70" stroke="#FFFFFF" stroke-width="3" opacity="0.4" fill="none" stroke-dasharray="8 4"/>
+  <polygon points="265,65 275,70 268,75" fill="#5dade2"/>
+  <text x="150" y="55" fill="#5dade2" font-family="Arial, sans-serif" font-size="11" font-weight="bold" letter-spacing="2" text-anchor="middle">IAF NO. 18 SQUADRON • 1971</text>
+
+  <!-- IAF Pilot in Flying Overalls & Turban -->
+  <circle cx="150" cy="115" r="50" fill="#1b2838"/>
+  <!-- Turban (Pagri) Air Force Blue -->
+  <path d="M 95 110 C 95 60, 205 60, 205 110 C 205 125, 95 125, 95 110 Z" fill="#2c5375"/>
+  <path d="M 105 85 C 130 65, 170 65, 195 85" stroke="#1d3850" stroke-width="4" fill="none"/>
+  <!-- IAF Eagle Badge -->
+  <circle cx="150" cy="80" r="6" fill="#d4af37"/>
+  <!-- Face tone -->
+  <circle cx="150" cy="122" r="34" fill="#a48060"/>
+  <!-- Beard & Moustache -->
+  <path d="M 125 128 Q 150 162 175 128 Q 150 148 125 128 Z" fill="#1b1c1a"/>
+  <!-- Flight Suit (Air Force Khaki/Blue) -->
+  <path d="M 45 250 L 90 170 L 140 185 L 150 205 L 160 185 L 210 170 L 255 250 Z" fill="#243f52"/>
+  <!-- Oxygen mask connector & harness straps -->
+  <line x1="100" y1="180" x2="135" y2="250" stroke="#142129" stroke-width="6"/>
+  <line x1="200" y1="180" x2="165" y2="250" stroke="#142129" stroke-width="6"/>
+  <!-- IAF Pilot Wings on chest -->
+  <polygon points="120,215 150,210 180,215 150,222" fill="#d4af37"/>
+
+  <!-- PVC Ribbon Bar -->
+  <rect x="110" y="255" width="80" height="16" rx="2" fill="#581845" stroke="#d4af37" stroke-width="1"/>
+  <circle cx="150" cy="263" r="4" fill="#d4af37"/>
+
+  <!-- Plaque Title -->
+  <rect x="20" y="290" width="260" height="50" rx="6" fill="#08141d" stroke="#5dade2" stroke-width="1.5"/>
+  <text x="150" y="312" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="bold" font-size="14" text-anchor="middle">FG OFFR N. J. S. SEKHON</text>
+  <text x="150" y="330" fill="#FF9933" font-family="Arial, sans-serif" font-weight="bold" font-size="11" text-anchor="middle">PARAM VIR CHAKRA • ONLY IAF PVC</text>
+</svg>

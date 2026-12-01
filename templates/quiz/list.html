@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Mock Tests &amp; CBT Question Bank | JAI HIND KI SENA 🇮🇳{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  
+  <!-- Header Banner -->
+  <div class="text-center mb-5">
+    <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-2" style="background: rgba(255, 153, 51, 0.12); border: 1px solid rgba(255, 153, 51, 0.3);">
+      <i class="fas fa-desktop text-warning"></i>
+      <span class="small fw-bold text-warning text-uppercase">Computer Based Test (CBT) Simulator</span>
+    </div>
+    <h1 class="fw-bold text-white mb-2">Defence Mock Tests &amp; Question Bank</h1>
+    <p class="text-muted mx-auto" style="max-width: 680px;">
+      Simulate real UPSC, AFCAT, and SSB Officer Intelligence Rating (OIR) conditions. Timed evaluation with immediate scoring, negative marking calculation, and question explanations.
+    </p>
+  </div>
+
+  <!-- Category Grid -->
+  <div class="row g-4">
+    {% for cat in categories %}
+    <div class="col-lg-6">
+      <div class="card-tactical h-100 p-4 d-flex flex-column justify-content-between position-relative">
+        
+        <div>
+          <!-- Top Tag & Time -->
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="badge 
+              {% if 'Army' in cat.force_tag %}badge-army
+              {% elif 'Navy' in cat.force_tag %}badge-navy
+              {% elif 'Air' in cat.force_tag %}badge-airforce
+              {% else %}badge-saffron{% endif %} px-3 py-2 text-uppercase fw-bold">
+              <i class="fas fa-shield-alt me-1"></i> {{ cat.force_tag }}
+            </span>
+            <div class="text-warning small fw-bold">
+              <i class="fas fa-clock me-1"></i> {{ cat.duration_minutes }} Minutes
+            </div>
+          </div>
+
+          <!-- Title -->
+          <h4 class="fw-bold text-white mb-2">{{ cat.title }}</h4>
+          <p class="text-muted small mb-4">
+            {{ cat.description }}
+          </p>
+        </div>
+
+        <!-- Meta Info & Start Button -->
+        <div>
+          <div class="row g-2 text-center mb-4 py-2 rounded bg-black border border-secondary">
+            <div class="col-4">
+              <small class="text-muted d-block text-uppercase" style="font-size: 0.7rem;">Questions</small>
+              <span class="fw-bold text-white">{{ cat.question_count }} MCQs</span>
+            </div>
+            <div class="col-4 border-start border-end border-secondary">
+              <small class="text-muted d-block text-uppercase" style="font-size: 0.7rem;">Total Marks</small>
+              <span class="fw-bold text-warning">{{ cat.total_marks }}</span>
+            </div>
+            <div class="col-4">
+              <small class="text-muted d-block text-uppercase" style="font-size: 0.7rem;">Standard</small>
+              <span class="fw-bold text-success">UPSC / SSB</span>
+            </div>
+          </div>
+
+          <a href="{{ url_for('quiz.take_quiz', category_id=cat.id) }}" class="btn btn-saffron w-100 py-2 fw-bold text-uppercase">
+            <i class="fas fa-pen-to-square me-2"></i> Launch Mock Test
+          </a>
+        </div>
+
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Instructions Note -->
+  <div class="mt-5 p-4 rounded-4" style="background: rgba(16, 33, 21, 0.95); border: 1px solid var(--army-gold);">
+    <h5 class="fw-bold text-warning mb-3">
+      <i class="fas fa-triangle-exclamation me-2"></i> CBT Examination Guidelines
+    </h5>
+    <div class="row g-3 small text-muted">
+      <div class="col-md-4">
+        <strong class="text-white">1. Timer Countdown:</strong> Each test features an auto-submitting countdown timer. The timer turns red when less than 2 minutes remain.
+      </div>
+      <div class="col-md-4">
+        <strong class="text-white">2. Question Palette:</strong> Green buttons indicate answered questions. Click on any question number in the right palette to navigate directly.
+      </div>
+      <div class="col-md-4">
+        <strong class="text-white">3. Analysis &amp; Solutions:</strong> Immediate detailed solutions and explanations are provided after test submission.
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

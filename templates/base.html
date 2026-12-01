@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}JAI HIND KI SENA 🇮🇳 | Defence Aspirants &amp; Cadet Portal{% endblock %}</title>
+  
+  <!-- Google Fonts & Font Awesome 6 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Rajdhani:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Project Custom CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+  <!-- Indian National Flag Tricolor Stripe -->
+  <div class="tricolor-stripe"></div>
+
+  <!-- Military Tactical Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-army sticky-top">
+    <div class="container-fluid px-lg-4">
+      <a class="navbar-brand" href="{{ url_for('main.index') }}">
+        <img src="{{ url_for('static', filename='img/army-crest.svg') }}" alt="Crest" class="brand-crest">
+        <span>JAI HIND <span style="color: var(--saffron);">KI SENA</span></span>
+      </a>
+      
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="fas fa-bars text-warning fs-4"></i>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+          <li class="nav-item">
+            <a class="nav-link {% if request.path == '/' %}active{% endif %}" href="{{ url_for('main.index') }}">
+              <i class="fas fa-home me-1"></i> Home
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.path == '/forces' %}active{% endif %}" href="{{ url_for('main.forces') }}">
+              <i class="fas fa-shield-halved me-1"></i> Armed Forces
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.path == '/recruitment' %}active{% endif %}" href="{{ url_for('main.recruitment') }}">
+              <i class="fas fa-bullhorn me-1"></i> Recruitments
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.path == '/eligibility' %}active{% endif %}" href="{{ url_for('main.eligibility') }}">
+              <i class="fas fa-calculator me-1"></i> Eligibility
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.path.startswith('/heroes') %}active{% endif %}" href="{{ url_for('main.heroes') }}">
+              <i class="fas fa-medal me-1"></i> War Heroes
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.path == '/fitness' %}active{% endif %}" href="{{ url_for('main.fitness') }}">
+              <i class="fas fa-heart-pulse me-1"></i> Fitness Guide
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.path == '/training-and-bases' %}active{% endif %}" href="{{ url_for('main.training_and_bases') }}">
+              <i class="fas fa-campground me-1"></i> Training &amp; Bases
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.path.startswith('/quiz') %}active{% endif %}" href="{{ url_for('quiz.list_quizzes') }}">
+              <i class="fas fa-file-signature me-1"></i> Mock Tests
+            </a>
+          </li>
+        </ul>
+
+        <!-- User / Auth Actions -->
+        <div class="d-flex align-items-center gap-2">
+          {% if session.get('user_id') %}
+            {% if session.get('role') == 'admin' %}
+              <a href="{{ url_for('admin.index') }}" class="btn btn-sm btn-army-outline">
+                <i class="fas fa-user-shield me-1"></i> Headquarters Admin
+              </a>
+            {% else %}
+              <a href="{{ url_for('dashboard.index') }}" class="btn btn-sm btn-army-outline">
+                <i class="fas fa-user-astronaut me-1"></i> Cadet Dashboard
+              </a>
+            {% endif %}
+            <div class="dropdown">
+              <button class="btn btn-sm btn-saffron dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                <i class="fas fa-user-circle me-1"></i> {{ session.get('name', 'Cadet').split()[0] }}
+              </button>
+              <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end shadow" style="background: var(--army-deep); border: 1px solid var(--army-gold);">
+                <li><a class="dropdown-item" href="{{ url_for('dashboard.index') }}"><i class="fas fa-gauge-high me-2 text-warning"></i> My Dashboard</a></li>
+                <li><a class="dropdown-item" href="{{ url_for('quiz.list_quizzes') }}"><i class="fas fa-pen me-2 text-success"></i> Take Mock Test</a></li>
+                <li><hr class="dropdown-divider border-secondary"></li>
+                <li><a class="dropdown-item text-danger" href="{{ url_for('auth.logout') }}"><i class="fas fa-power-off me-2"></i> Sign Out</a></li>
+              </ul>
+            </div>
+          {% else %}
+            <a href="{{ url_for('auth.login') }}" class="btn btn-sm btn-army-outline">
+              <i class="fas fa-sign-in-alt me-1"></i> Login
+            </a>
+            <a href="{{ url_for('auth.register') }}" class="btn btn-sm btn-saffron">
+              <i class="fas fa-user-plus me-1"></i> Cadet Enroll
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Flash Notification Messages -->
+  <div class="container mt-3">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show shadow-sm border" role="alert" style="background: rgba(16, 33, 21, 0.95); color: #FFFFFF; border-color: var(--army-gold) !important;">
+            <i class="fas fa-info-circle me-2 text-warning"></i> {{ message }}
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+  </div>
+
+  <!-- Main Content Body -->
+  <main class="flex-grow-1">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Floating Sena Mitra AI Chatbot Widget -->
+  <div class="chatbot-trigger-btn" id="chatbotTriggerBtn" title="Ask Sena Mitra AI Assistant">
+    <i class="fas fa-comment-dots"></i>
+  </div>
+
+  <div class="chatbot-drawer" id="chatbotDrawer">
+    <div class="chatbot-header">
+      <div class="d-flex align-items-center gap-2">
+        <span class="badge bg-warning text-dark"><i class="fas fa-robot"></i> AI</span>
+        <div>
+          <h6 class="mb-0 fw-bold text-white">SENA MITRA</h6>
+          <small class="text-muted" style="font-size: 0.75rem;">Defence Preparation Advisor</small>
+        </div>
+      </div>
+      <button class="btn btn-sm btn-link text-white text-decoration-none" id="chatbotCloseBtn">
+        <i class="fas fa-times fs-5"></i>
+      </button>
+    </div>
+    
+    <div class="chatbot-body" id="chatBody">
+      <div class="chat-bubble bot">
+        <strong>Jai Hind, Cadet! 🇮🇳</strong><br>
+        I am <em>Sena Mitra</em>, your dedicated Armed Forces preparation guide. Ask me about:
+        <ul class="mb-1 ps-3 small mt-1">
+          <li>5-Day SSB Interview Procedure</li>
+          <li>15 Officer Like Qualities (OLQs)</li>
+          <li>Engineering entries without written exams (TGC)</li>
+          <li>NDA, CDS, AFCAT eligibility &amp; 1.6 km run standards</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="chatbot-suggestions" id="chatSuggestions">
+      <span class="suggestion-pill" data-query="Explain the 5-day SSB interview procedure">SSB 5-Day Procedure</span>
+      <span class="suggestion-pill" data-query="What are the 15 Officer Like Qualities (OLQs)?">15 OLQs</span>
+      <span class="suggestion-pill" data-query="Direct entries for engineering students (TGC)">TGC for Engineers</span>
+      <span class="suggestion-pill" data-query="Physical fitness run time standards">1.6 km Run Standards</span>
+    </div>
+
+    <div class="chatbot-footer">
+      <input type="text" id="chatInput" class="form-control form-control-sm bg-dark text-white border-secondary" placeholder="Ask Sena Mitra about SSB, syllabus, medical..." autocomplete="off">
+      <button class="btn btn-sm btn-saffron" id="chatSendBtn">
+        <i class="fas fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Tactical Footer -->
+  <footer class="footer-army">
+    <div class="container">
+      <div class="row g-4 mb-4">
+        <div class="col-lg-4 col-md-6">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <img src="{{ url_for('static', filename='img/army-crest.svg') }}" alt="Crest" style="width: 32px; height: 32px;">
+            <h5 class="fw-bold text-white mb-0">JAI HIND KI SENA</h5>
+          </div>
+          <p class="text-muted small mb-3">
+            A comprehensive, modern preparation platform tailored for Indian defence aspirants, NCC cadets, and engineering graduates aspiring to serve the motherland in uniform.
+          </p>
+          <div class="d-flex gap-2">
+            <span class="badge bg-dark border border-secondary text-warning"><i class="fas fa-shield-alt me-1"></i> Seva Paramo Dharmah</span>
+            <span class="badge bg-dark border border-secondary text-info"><i class="fas fa-plane me-1"></i> Nabhaḥ-Spṛśaṁ Dīptam</span>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-6">
+          <h6 class="fw-bold text-warning text-uppercase mb-3">Modules</h6>
+          <a href="{{ url_for('main.forces') }}" class="footer-link">Armed Forces</a>
+          <a href="{{ url_for('main.recruitment') }}" class="footer-link">Official Notices</a>
+          <a href="{{ url_for('main.eligibility') }}" class="footer-link">Eligibility Tool</a>
+          <a href="{{ url_for('main.heroes') }}" class="footer-link">Hall of Fame</a>
+          <a href="{{ url_for('main.fitness') }}" class="footer-link">Physical Guide</a>
+          <a href="{{ url_for('main.training_and_bases') }}" class="footer-link">Training &amp; Base Life</a>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h6 class="fw-bold text-warning text-uppercase mb-3">Official Portals</h6>
+          <a href="https://joinindianarmy.nic.in" target="_blank" rel="noopener noreferrer" class="footer-link">
+            <i class="fas fa-external-link-alt me-1 small"></i> Join Indian Army
+          </a>
+          <a href="https://joinindiannavy.gov.in" target="_blank" rel="noopener noreferrer" class="footer-link">
+            <i class="fas fa-external-link-alt me-1 small"></i> Join Indian Navy
+          </a>
+          <a href="https://careerindianairforce.cdac.in" target="_blank" rel="noopener noreferrer" class="footer-link">
+            <i class="fas fa-external-link-alt me-1 small"></i> Career Air Force
+          </a>
+          <a href="https://upsc.gov.in" target="_blank" rel="noopener noreferrer" class="footer-link">
+            <i class="fas fa-external-link-alt me-1 small"></i> UPSC (NDA / CDS)
+          </a>
+          <a href="https://agnipathvayu.cdac.in" target="_blank" rel="noopener noreferrer" class="footer-link">
+            <i class="fas fa-external-link-alt me-1 small"></i> Agnipath Vayu
+          </a>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h6 class="fw-bold text-warning text-uppercase mb-3">Notice &amp; Disclaimer</h6>
+          <div class="p-2 rounded" style="background: rgba(255, 153, 51, 0.08); border-left: 3px solid var(--saffron);">
+            <p class="small text-muted mb-0">
+              <strong class="text-white">Notice:</strong> This web application is an educational &amp; training portal created as a CSE engineering mini project. All recruitment notifications must be verified directly via respective official government websites linked above.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <hr class="border-secondary my-3">
+      <div class="d-flex flex-wrap justify-content-between align-items-center small text-muted">
+        <div>
+          &copy; 2026 <strong>JAI HIND KI SENA</strong>. Dedicated to the Valour &amp; Sacrifice of the Indian Armed Forces 🇮🇳.
+        </div>
+        <div>
+          Designed for Indian Defence Aspirants &amp; Engineering Students.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5.3 Bundle with Popper -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Project Scripts -->
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

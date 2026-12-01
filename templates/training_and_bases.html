@@ -1,0 +1,529 @@
+{% extends "base.html" %}
+
+{% block title %}Military Training, Battalion Postings &amp; Base Life | JAI HIND KI SENA 🇮🇳{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  
+  <!-- Main Header Banner -->
+  <div class="text-center mb-5">
+    <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-2" style="background: rgba(255, 153, 51, 0.12); border: 1px solid rgba(255, 153, 51, 0.3);">
+      <i class="fas fa-campground text-warning"></i>
+      <span class="small fw-bold text-warning text-uppercase">Inside the Indian Armed Forces</span>
+    </div>
+    <h1 class="fw-bold text-white mb-2">Military Training, Battalion Postings &amp; Base Operations</h1>
+    <p class="text-muted mx-auto" style="max-width: 760px;">
+      Explore where India's bravest are forged, where frontline battalions are deployed guarding our borders, and experience daily life, traditions, and operational drills inside a military cantonment.
+    </p>
+  </div>
+
+  <!-- Main Navigation Tabs -->
+  <ul class="nav nav-pills justify-content-center gap-2 mb-5" id="basePillTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+      <button class="nav-link {% if active_tab == 'training' %}active{% endif %} btn-army-outline px-4 py-2 fw-bold" id="training-tab" data-bs-toggle="pill" data-bs-target="#training" type="button" role="tab">
+        <i class="fas fa-graduation-cap me-2"></i> 1. Training Academies &amp; Warfare Schools
+      </button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link {% if active_tab == 'postings' %}active{% endif %} btn-army-outline px-4 py-2 fw-bold" id="postings-tab" data-bs-toggle="pill" data-bs-target="#postings" type="button" role="tab">
+        <i class="fas fa-map-location-dot me-2"></i> 2. Battalion Postings &amp; Border Fronts
+      </button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link {% if active_tab == 'base-life' %}active{% endif %} btn-army-outline px-4 py-2 fw-bold" id="baselife-tab" data-bs-toggle="pill" data-bs-target="#baselife" type="button" role="tab">
+        <i class="fas fa-tower-observation me-2"></i> 3. Life on Base &amp; Daily Operations
+      </button>
+    </li>
+  </ul>
+
+  <div class="tab-content" id="basePillTabsContent">
+    
+    <!-- ========================================================================= -->
+    <!-- TAB 1: MILITARY TRAINING ACADEMIES & WARFARE SCHOOLS                      -->
+    <!-- ========================================================================= -->
+    <div class="tab-pane fade {% if active_tab == 'training' %}show active{% endif %}" id="training" role="tabpanel">
+      
+      <!-- Pre-Commissioning Academies -->
+      <h3 class="fw-bold text-white mb-4">
+        <i class="fas fa-medal text-warning me-2"></i> Premier Pre-Commissioning Officer Academies
+      </h3>
+
+      <div class="row g-4 mb-5">
+        <!-- NDA -->
+        <div class="col-lg-6">
+          <div class="card-tactical p-4 h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="badge badge-saffron text-uppercase">Joint Services (10+2)</span>
+              <span class="text-warning small fw-bold"><i class="fas fa-location-dot me-1"></i> Khadakwasla, Pune</span>
+            </div>
+            <h4 class="fw-bold text-white mb-2">National Defence Academy (NDA)</h4>
+            <p class="text-muted small mb-3">
+              Motto: <strong class="text-light">"सेवा परमो धर्मः" (Service Before Self)</strong> | Cradle of Military Leadership
+            </p>
+            <ul class="text-light small d-flex flex-column gap-2 mb-4">
+              <li>• <strong>Training Duration:</strong> 3 years joint training + 1 year specialized academy (IMA/INA/AFA).</li>
+              <li>• <strong>Academic Degree:</strong> B.A. / B.Sc / B.Tech awarded by Jawaharlal Nehru University (JNU).</li>
+              <li>• <strong>Cadet Life:</strong> 18 Squadrons across 5 Battalions. Intensive drill, cross-country runs, equitation (horse riding), sailing, swimming, and battle obstacle courses.</li>
+              <li>• <strong>Iconic Camps:</strong> Camp Rover (basic fieldcraft) and Camp Torna (survival, 60km navigation march).</li>
+            </ul>
+            <div class="p-3 rounded bg-black border border-secondary small text-muted">
+              <i class="fas fa-quote-left text-warning me-2"></i>
+              Cadets from Army, Navy, and Air Force live, train, and bond together, building unbreakable tri-services interoperability.
+            </div>
+          </div>
+        </div>
+
+        <!-- IMA -->
+        <div class="col-lg-6">
+          <div class="card-tactical p-4 h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="badge badge-army text-uppercase">Permanent Commission (Graduates)</span>
+              <span class="text-warning small fw-bold"><i class="fas fa-location-dot me-1"></i> Dehradun, Uttarakhand</span>
+            </div>
+            <h4 class="fw-bold text-white mb-2">Indian Military Academy (IMA)</h4>
+            <p class="text-muted small mb-3">
+              Motto: <strong class="text-light">"वीरता और विवेक" (Valour and Wisdom)</strong>
+            </p>
+            <ul class="text-light small d-flex flex-column gap-2 mb-4">
+              <li>• <strong>Chetwode Motto:</strong> <em>"The safety, honour and welfare of your country come first, always and every time. The honour, welfare and comfort of the men you command come next. Your own ease, comfort and safety come last, always and every time."</em></li>
+              <li>• <strong>Training Streams:</strong> Direct Entry graduates via UPSC CDS, TGC engineers, and ex-NDA cadets.</li>
+              <li>• <strong>Passing Out Parade (POP):</strong> Stepping over the historic 'Antim Pag' (Final Step) at Chetwode Hall to be commissioned as Lieutenants.</li>
+            </ul>
+            <div class="p-3 rounded bg-black border border-secondary small text-muted">
+              <i class="fas fa-crosshairs text-success me-2"></i>
+              Intensive training in platoon battle drills, tactical night ambushes, mountain warfare, and heavy arms handling.
+            </div>
+          </div>
+        </div>
+
+        <!-- OTA -->
+        <div class="col-lg-4">
+          <div class="card-tactical p-4 h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="badge bg-danger text-uppercase">Short Service Commission</span>
+              <span class="text-warning small fw-bold">Chennai, Tamil Nadu</span>
+            </div>
+            <h5 class="fw-bold text-white mb-2">Officers Training Academy (OTA)</h5>
+            <small class="text-warning d-block mb-3">"Serve with Honour"</small>
+            <p class="text-muted small mb-3">
+              49-week crucible of military discipline for men and women officers joining via CDS Non-Tech, SSC Tech (Engineers), and JAG entries.
+            </p>
+            <ul class="text-light small d-flex flex-column gap-1 mb-0">
+              <li>• Rigorous tactical assault courses</li>
+              <li>• Counter-IED, jungle survival, and river crossings</li>
+              <li>• Commissioned as Lieutenants for 10-14 years</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- INA -->
+        <div class="col-lg-4">
+          <div class="card-tactical p-4 h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="badge badge-navy text-uppercase">Naval Officers</span>
+              <span class="text-warning small fw-bold">Ezhimala, Kerala</span>
+            </div>
+            <h5 class="fw-bold text-white mb-2">Indian Naval Academy (INA)</h5>
+            <small class="text-warning d-block mb-3">"विद्ययाऽमृतमश्नुते" (Be Immortal Through Knowledge)</small>
+            <p class="text-muted small mb-3">
+              Asia's largest naval academy situated between the Arabian Sea and the Kavvayi backwaters.
+            </p>
+            <ul class="text-light small d-flex flex-column gap-1 mb-0">
+              <li>• 4-year B.Tech degree in Electronics &amp; Mechanical</li>
+              <li>• Ocean sailing, bridge navigation, warship damage control</li>
+              <li>• Commissioned into Submarine, Surface &amp; Naval Aviation</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- AFA -->
+        <div class="col-lg-4">
+          <div class="card-tactical p-4 h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="badge badge-airforce text-uppercase">Air Force Pilots &amp; Tech</span>
+              <span class="text-warning small fw-bold">Dundigal, Hyderabad</span>
+            </div>
+            <h5 class="fw-bold text-white mb-2">Air Force Academy (AFA)</h5>
+            <small class="text-warning d-block mb-3">"श्रमं विना न किमपि साध्यम्" (Without Labor Nothing is Achieved)</small>
+            <p class="text-muted small mb-3">
+              Home of military aviation where Flight Cadets train on Pilatus PC-7 Mk II turboprops and Hawk jet trainers.
+            </p>
+            <ul class="text-light small d-flex flex-column gap-1 mb-0">
+              <li>• Solo flying, high-G centrifuge training, night sorties</li>
+              <li>• Streams: Fighter, Transport, Helicopter, Ground Duty</li>
+              <li>• Award of the coveted 'Wings' and Commissioning</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Specialized Elite Warfare Schools -->
+      <h3 class="fw-bold text-white mb-4">
+        <i class="fas fa-skull-crossbones text-danger me-2"></i> Elite Warfare &amp; Specialist Battle Schools
+      </h3>
+
+      <div class="row g-4 mb-5">
+        <!-- HAWS -->
+        <div class="col-md-6 col-lg-3">
+          <div class="card-tactical p-4 h-100 border-info">
+            <div class="metric-icon-box icon-blue mb-3">
+              <i class="fas fa-snowflake"></i>
+            </div>
+            <h5 class="fw-bold text-white mb-1">HAWS</h5>
+            <small class="text-warning d-block mb-2">High Altitude Warfare School</small>
+            <div class="small text-muted mb-3"><i class="fas fa-map-marker-alt me-1"></i> Gulmarg &amp; Sonamarg, J&amp;K</div>
+            <p class="small text-light mb-0">
+              Trains Indian troops and international commandos in sub-zero alpine survival, glacier climbing, crevasse rescue, and combat skiing for Siachen and Himalayan LAC deployments.
+            </p>
+          </div>
+        </div>
+
+        <!-- CIJWS -->
+        <div class="col-md-6 col-lg-3">
+          <div class="card-tactical p-4 h-100 border-success">
+            <div class="metric-icon-box icon-green mb-3">
+              <i class="fas fa-tree"></i>
+            </div>
+            <h5 class="fw-bold text-white mb-1">CIJWS</h5>
+            <small class="text-warning d-block mb-2">Counter Insurgency &amp; Jungle Warfare</small>
+            <div class="small text-muted mb-3"><i class="fas fa-map-marker-alt me-1"></i> Vairengte, Mizoram</div>
+            <p class="small text-light mb-0">
+              Motto: <em>"Fight the Guerrilla like a Guerrilla."</em> The world's top jungle counter-insurgency center, training US, British, and Indian commandos in ambushes and room intervention.
+            </p>
+          </div>
+        </div>
+
+        <!-- CTW Belgaum -->
+        <div class="col-md-6 col-lg-3">
+          <div class="card-tactical p-4 h-100 border-warning">
+            <div class="metric-icon-box icon-orange mb-3">
+              <i class="fas fa-bolt"></i>
+            </div>
+            <h5 class="fw-bold text-white mb-1">Commando Wing</h5>
+            <small class="text-warning d-block mb-2">Infantry School (Ghatak Course)</small>
+            <div class="small text-muted mb-3"><i class="fas fa-map-marker-alt me-1"></i> Belgaum, Karnataka</div>
+            <p class="small text-light mb-0">
+              Home of the grueling 35-day Ghatak Commando Course: 40 km endurance speed marches carrying 20 kg battle loads, helicopter slithering, unarmed combat, and psychological toughness.
+            </p>
+          </div>
+        </div>
+
+        <!-- PTS Agra -->
+        <div class="col-md-6 col-lg-3">
+          <div class="card-tactical p-4 h-100 border-danger">
+            <div class="metric-icon-box icon-gold mb-3">
+              <i class="fas fa-parachute-box"></i>
+            </div>
+            <h5 class="fw-bold text-white mb-1">PTS Agra</h5>
+            <small class="text-warning d-block mb-2">Paratroopers Training School</small>
+            <div class="small text-muted mb-3"><i class="fas fa-map-marker-alt me-1"></i> Agra, Uttar Pradesh</div>
+            <p class="small text-light mb-0">
+              Where Para &amp; Para SF commandos earn their Maroon Beret. Requires 5 jumps (including 1 night jump and 1 jump with battle load) from AN-32 transport aircraft at 1,250 ft.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cadet Daily Schedule Timeline -->
+      <div class="card-tactical p-4 p-md-5">
+        <h4 class="fw-bold text-white mb-4">
+          <i class="fas fa-clock text-warning me-2"></i> Hour-by-Hour Routine of a Gentleman Cadet
+        </h4>
+
+        <div class="row g-3 small">
+          <div class="col-md-3">
+            <div class="p-3 rounded bg-black border border-secondary h-100">
+              <div class="text-warning fw-bold mb-1">05:00 AM • Reveille</div>
+              <p class="text-muted mb-0">Woken up by bugle call; quick shave, turnout check in white PT kit.</p>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="p-3 rounded bg-black border border-secondary h-100">
+              <div class="text-warning fw-bold mb-1">06:00 AM • PT / Cross Country</div>
+              <p class="text-muted mb-0">5–10 km run, rope climbing, battle obstacle course, weapon calisthenics.</p>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="p-3 rounded bg-black border border-secondary h-100">
+              <div class="text-warning fw-bold mb-1">07:30 AM • Drill Parade</div>
+              <p class="text-muted mb-0">Precision marching under strict Regimental Havildar Major (RHM) drill instructors.</p>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="p-3 rounded bg-black border border-secondary h-100">
+              <div class="text-warning fw-bold mb-1">09:00 AM – 01:30 PM • Academics</div>
+              <p class="text-muted mb-0">Military history, map reading, weapon tactics, engineering and international law.</p>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="p-3 rounded bg-black border border-secondary h-100">
+              <div class="text-warning fw-bold mb-1">02:00 PM • Lunch &amp; Turnout Prep</div>
+              <p class="text-muted mb-0">Formal mess dining; boot polishing, uniform iron crease inspection.</p>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="p-3 rounded bg-black border border-secondary h-100">
+              <div class="text-warning fw-bold mb-1">04:30 PM • Mandatory Games</div>
+              <p class="text-muted mb-0">Football, hockey, polo, swimming, and inter-battalion boxing championships.</p>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="p-3 rounded bg-black border border-secondary h-100">
+              <div class="text-warning fw-bold mb-1">07:30 PM • Ante-Room &amp; Dinner</div>
+              <p class="text-muted mb-0">Formal officer etiquette, conversation, band playing regimental tunes.</p>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="p-3 rounded bg-black border border-secondary h-100">
+              <div class="text-warning fw-bold mb-1">10:00 PM • Lights Out (Taps)</div>
+              <p class="text-muted mb-0">Study hours end, bugle plays Taps; preparation for early morning roll call.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 2: BATTALION POSTINGS & BORDER THEATRES                                -->
+    <!-- ========================================================================= -->
+    <div class="tab-pane fade {% if active_tab == 'postings' %}show active{% endif %}" id="postings" role="tabpanel">
+      
+      <h3 class="fw-bold text-white mb-3">
+        <i class="fas fa-map-location-dot text-warning me-2"></i> Where Indian Army Battalions are Deployed
+      </h3>
+      <p class="text-muted mb-4">
+        Indian Army infantry battalions, armored regiments, artillery batteries, and engineers follow a strict 2-to-3-year rotation cycle between <strong>Field / High Altitude Operational Postings</strong> and <strong>Peace Cantonment Stations</strong>.
+      </p>
+
+      <div class="row g-4 mb-5">
+        
+        <!-- Northern Command -->
+        <div class="col-lg-6">
+          <div class="card-tactical p-4 h-100 border-danger">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="badge bg-danger text-white text-uppercase">Northern Theatre (HQ Udhampur)</span>
+              <span class="badge bg-dark border border-secondary text-warning">Most Battle-Active</span>
+            </div>
+            <h4 class="fw-bold text-white mb-2">Jammu, Kashmir &amp; Ladakh (LoC &amp; LAC)</h4>
+            <p class="text-muted small mb-3">
+              Defends India's northern sovereignty across Pakistan Line of Control (LoC) and China Line of Actual Control (LAC).
+            </p>
+            
+            <div class="d-flex flex-column gap-2 small text-light">
+              <div class="p-2 rounded bg-black border border-secondary">
+                <strong class="text-warning"><i class="fas fa-icicles me-1"></i> Siachen Glacier (Operation Meghdoot):</strong>
+                <p class="text-muted mb-0">Battalions posted at 18,000–22,000 ft (Bana Post, Indira Col, Saltoro Ridge). Sub-zero blizzards (-50°C), pulmonary edema risks, and 90-day rotational tenure.</p>
+              </div>
+              
+              <div class="p-2 rounded bg-black border border-secondary">
+                <strong class="text-warning"><i class="fas fa-shield-halved me-1"></i> Line of Control (LoC Pickets):</strong>
+                <p class="text-muted mb-0">Kupwara, Uri, Poonch, Rajouri, Baramulla, Dras, Kargil. Battalions hold fortified bunkers conducting 24/7 counter-infiltration and sniper watch.</p>
+              </div>
+
+              <div class="p-2 rounded bg-black border border-secondary">
+                <strong class="text-warning"><i class="fas fa-mountain me-1"></i> Eastern Ladakh (LAC Standoff Sector):</strong>
+                <p class="text-muted mb-0">Daulat Beg Oldie (DBO), Galwan Valley, Pangong Tso, Demchok, Chushul. High-altitude T-90 tanks and mechanized infantry deployment at 14,000 ft.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Eastern Command -->
+        <div class="col-lg-6">
+          <div class="card-tactical p-4 h-100 border-warning">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="badge bg-warning text-dark text-uppercase">Eastern Theatre (HQ Kolkata)</span>
+              <span class="badge bg-dark border border-secondary text-warning">Mountain &amp; Jungle</span>
+            </div>
+            <h4 class="fw-bold text-white mb-2">Arunachal Pradesh, Sikkim &amp; North East</h4>
+            <p class="text-muted small mb-3">
+              Guards India's eastern borders against China across rugged passes and prevents insurgent infiltration across dense jungles.
+            </p>
+            
+            <div class="d-flex flex-column gap-2 small text-light">
+              <div class="p-2 rounded bg-black border border-secondary">
+                <strong class="text-warning"><i class="fas fa-compass me-1"></i> Tawang &amp; Kameng Sector (Arunachal LAC):</strong>
+                <p class="text-muted mb-0">Forward high-altitude mountain posts at Bum La pass (15,200 ft) and Yangtse. Infantry battalions endure heavy snowpack and knife-edge ridge patrols.</p>
+              </div>
+
+              <div class="p-2 rounded bg-black border border-secondary">
+                <strong class="text-warning"><i class="fas fa-mountain me-1"></i> Sikkim Sector (Nathu La &amp; Doklam Plateau):</strong>
+                <p class="text-muted mb-0">Eye-to-eye deployment at Nathu La (14,140 ft) and surveillance over the strategic Siliguri Corridor ('Chicken's Neck').</p>
+              </div>
+
+              <div class="p-2 rounded bg-black border border-secondary">
+                <strong class="text-warning"><i class="fas fa-tree me-1"></i> Indo-Myanmar Border &amp; CI Operations:</strong>
+                <p class="text-muted mb-0">Assam Rifles (the 'Sentinels of the North East') and Army battalions posted along Nagaland, Manipur, and Mizoram dense rainforests.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Desert & Western Command -->
+        <div class="col-lg-6">
+          <div class="card-tactical p-4 h-100">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="badge badge-saffron text-uppercase">Western &amp; South Western (Jaipur/Chandi)</span>
+              <span class="badge bg-dark border border-secondary text-info">Strike Corps Armor</span>
+            </div>
+            <h4 class="fw-bold text-white mb-2">Thar Desert &amp; Punjab Plains</h4>
+            <p class="text-muted small mb-3">
+              Offensive battle formations designed for high-speed desert mechanized thrusts and armored blitzkrieg.
+            </p>
+            <ul class="text-light small d-flex flex-column gap-2 mb-0">
+              <li>• <strong>Thar Desert (Rajasthan):</strong> Jaisalmer, Barmer, Bikaner, Pokhran. Battalions operate in 50°C summer heat with T-90 Bhishma and BMP-2 armored vehicles.</li>
+              <li>• <strong>Punjab Plains:</strong> Amritsar, Ferozepur, Gurdaspur. Riverine ditch-cum-bund (DCB) obstacle defenses and tank crossing corridors.</li>
+              <li>• <strong>Rann of Kutch &amp; Sir Creek (Gujarat):</strong> Waterborne crocodile commando teams and amphibious mechanized patrols.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Peace Stations & Tri-Services -->
+        <div class="col-lg-6">
+          <div class="card-tactical p-4 h-100">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="badge badge-navy text-uppercase">Maritime &amp; Strategic (ANC)</span>
+              <span class="badge bg-dark border border-secondary text-success">Strategic Commands</span>
+            </div>
+            <h4 class="fw-bold text-white mb-2">Island Command &amp; Peace Stations</h4>
+            <p class="text-muted small mb-3">
+              Island defense, Indian Ocean choke points, and major training cantonment bases across central/southern India.
+            </p>
+            <ul class="text-light small d-flex flex-column gap-2 mb-0">
+              <li>• <strong>Andaman &amp; Nicobar Command (Port Blair):</strong> India's premier integrated theatre command guarding the Malacca Strait entry.</li>
+              <li>• <strong>Major Peace Cantonments:</strong> Pune, Delhi Cantt, Meerut, Secunderabad, Bangalore, Bareilly, Jabalpur, Bathinda.</li>
+              <li>• <strong>Peace Station Routine:</strong> Units focus on advanced brigade-level training exercises, weapon upgrades, and sports championships.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 3: LIFE ON MILITARY BASE & CURRENT OPERATIONS                         -->
+    <!-- ========================================================================= -->
+    <div class="tab-pane fade {% if active_tab == 'base-life' %}show active{% endif %}" id="baselife" role="tabpanel">
+      
+      <h3 class="fw-bold text-white mb-3">
+        <i class="fas fa-tower-observation text-warning me-2"></i> What Happens Inside a Military Base?
+      </h3>
+      <p class="text-muted mb-4">
+        A military cantonment or forward operating base (FOB) is a self-contained, high-security ecosystem running on absolute discipline, clockwork schedules, and unbroken camaraderie.
+      </p>
+
+      <!-- Key Base Establishments -->
+      <div class="row g-4 mb-5">
+        <div class="col-lg-4">
+          <div class="card-tactical p-4 h-100 border-warning">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <i class="fas fa-shield-alt text-warning fs-4"></i>
+              <h5 class="fw-bold text-white mb-0">The Quarter Guard</h5>
+            </div>
+            <span class="badge bg-dark border border-secondary text-warning mb-3">Heart of the Battalion</span>
+            <p class="text-muted small mb-2">
+              The sanctum sanctorum of an infantry battalion. Houses the <strong>Unit Colours</strong> (President's Standard), regimental silver, and the primary unit armory.
+            </p>
+            <p class="small text-light mb-0">
+              Guarded 24/7 by a ceremonial Guard of Honor. Even the Commanding Officer salutes the Quarter Guard upon entering. Any visitor must receive the formal Guard Mount salute.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="card-tactical p-4 h-100 border-danger">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <i class="fas fa-person-rifle text-danger fs-4"></i>
+              <h5 class="fw-bold text-white mb-0">The Kote (Armory)</h5>
+            </div>
+            <span class="badge bg-dark border border-secondary text-danger mb-3">Armament Vault</span>
+            <p class="text-muted small mb-2">
+              The high-security steel vault where all rifles (SIG 716, AK-203), carbines, pistols, night-vision sights, and bayonets are locked under double-key supervision of the Kote NCO.
+            </p>
+            <p class="small text-light mb-0">
+              Every single weapon is counted twice daily during morning and evening roll call. Soldiers clean their assigned weapon daily during 'Weapon Maintenance Hour'.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="card-tactical p-4 h-100 border-success">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <i class="fas fa-glass-cheers text-success fs-4"></i>
+              <h5 class="fw-bold text-white mb-0">Officers' Mess &amp; Club</h5>
+            </div>
+            <span class="badge bg-dark border border-secondary text-success mb-3">Regimental Traditions</span>
+            <p class="text-muted small mb-2">
+              The living room of the regiment filled with battle trophies, captured enemy weapons, historic silver, and portraits of war heroes.
+            </p>
+            <p class="small text-light mb-0">
+              Formal 'Dining-In' nights observe strict military etiquette: dress mess uniform, pipers playing martial tunes, and the formal toast to the President of India.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Current Operations & Live Base Activities -->
+      <div class="card-tactical p-4 p-md-5 mb-5">
+        <h4 class="fw-bold text-white mb-4">
+          <i class="fas fa-satellite-dish text-warning me-2"></i> Current Operational Activities Happening on Base
+        </h4>
+
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div class="p-3 rounded bg-black border border-secondary h-100">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <span class="badge bg-danger text-white">Security Operation</span>
+                <strong class="text-white">Quick Reaction Team (QRT) Readiness</strong>
+              </div>
+              <p class="small text-muted mb-0">
+                A heavily armed commando section stationed in a running vehicle 24/7 inside the base. QRT conducts surprise alarm sirens testing perimeter breach response in under 90 seconds.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="p-3 rounded bg-black border border-secondary h-100">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <span class="badge bg-success text-white">Civic Action</span>
+                <strong class="text-white">Operation Sadbhavana (Winning Hearts &amp; Minds)</strong>
+              </div>
+              <p class="small text-muted mb-0">
+                Troops run Army Goodwill Schools, organize free medical diagnosis camps in remote border villages of Ladakh and J&amp;K, and sponsor vocational training for youth.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="p-3 rounded bg-black border border-secondary h-100">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <span class="badge bg-warning text-dark">Joint War Games</span>
+                <strong class="text-white">Annual Military Exercises</strong>
+              </div>
+              <p class="small text-muted mb-0">
+                Troops rehearse high-speed armor maneuvers, night firing, and drone interception during bilateral war games like <em>Exercise Yudh Abhyas</em> (with USA), <em>Mitra Shakti</em> (Sri Lanka), and <em>Desert Cyclone</em>.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="p-3 rounded bg-black border border-secondary h-100">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <span class="badge bg-info text-dark">Troop Welfare</span>
+                <strong class="text-white">Sainik Sammelan &amp; Barakhana</strong>
+              </div>
+              <p class="small text-muted mb-0">
+                Monthly town-hall where the Commanding Officer addresses all ranks, reviews grievances, distributes gallantry awards, and dines together at the traditional grand feast (Barakhana).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+{% endblock %}

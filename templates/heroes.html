@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{% block title %}Hall of Fame | Param Vir Chakra Heroes | JAI HIND KI SENA 🇮🇳{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  
+  <!-- Header Title -->
+  <div class="text-center mb-4">
+    <span class="badge badge-saffron text-uppercase px-3 py-2">
+      <i class="fas fa-medal me-1"></i> Supreme Valour &amp; Sacrifice
+    </span>
+    <h1 class="fw-bold text-white mt-2">Param Vir Chakra Hall of Fame</h1>
+    <p class="text-muted mx-auto" style="max-width: 760px;">
+      The Param Vir Chakra (PVC) is India's highest wartime military decoration, awarded for the most conspicuous bravery, daring act of valour, and self-sacrifice in the presence of the enemy.
+    </p>
+  </div>
+
+  <!-- Historical Era Navigation Tabs -->
+  <div class="d-flex flex-wrap justify-content-center gap-2 mb-5" id="heroEraFilters">
+    <button class="btn btn-sm btn-saffron era-btn active" data-filter="all">
+      <i class="fas fa-layer-group me-1"></i> All Heroes ({{ heroes|length }})
+    </button>
+    <button class="btn btn-sm btn-army-outline era-btn" data-filter="1947-1962">
+      <i class="fas fa-flag me-1"></i> First Generation (1947–1962)
+    </button>
+    <button class="btn btn-sm btn-army-outline era-btn" data-filter="1965-1971">
+      <i class="fas fa-shield-halved me-1"></i> 1965 &amp; 1971 Wars
+    </button>
+    <button class="btn btn-sm btn-army-outline era-btn" data-filter="1987-1999">
+      <i class="fas fa-mountain me-1"></i> 1987 &amp; Kargil War (1999)
+    </button>
+  </div>
+
+  <!-- Heroes Cards Grid -->
+  <div class="row g-4" id="heroesGrid">
+    {% for hero in heroes %}
+      {% set era = '1947-1962' if hero.year <= 1962 else ('1965-1971' if hero.year <= 1971 else '1987-1999') %}
+      <div class="col-lg-4 col-md-6 hero-card-wrapper" data-era="{{ era }}">
+        <div class="card-tactical h-100 d-flex flex-column overflow-hidden">
+          
+          <!-- Portrait Header -->
+          <div class="position-relative" style="height: 280px; background: #070e09; overflow: hidden;">
+            <img src="{{ hero.image_url }}" alt="{{ hero.name }}" class="w-100 h-100" style="object-fit: cover; object-position: top center;"
+                 onerror="this.onerror=null; this.src='/static/img/army-crest.svg';">
+            
+            <span class="position-absolute top-0 end-0 m-2 badge bg-dark border border-warning text-warning shadow">
+              <i class="fas fa-medal me-1"></i> {{ hero.award }}
+            </span>
+
+            <span class="position-absolute bottom-0 start-0 m-2 badge bg-dark border border-secondary text-light">
+              <i class="fas fa-calendar-alt me-1 text-warning"></i> Year {{ hero.year }}
+            </span>
+          </div>
+
+          <!-- Body Content -->
+          <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge {% if 'Air' in hero.service_branch %}badge-airforce{% else %}badge-army{% endif %}">
+                  {{ hero.service_branch }}
+                </span>
+                <span class="text-warning small fw-bold">#{{ hero.id }}</span>
+              </div>
+
+              <h4 class="fw-bold text-white mb-1">{{ hero.name }}</h4>
+              
+              <div class="text-warning small fw-semibold mb-2">
+                {{ hero.rank_title }} • {{ hero.regiment }}
+              </div>
+
+              <div class="small text-muted mb-3">
+                <strong class="text-light"><i class="fas fa-crosshairs text-danger me-1"></i> Battle:</strong> {{ hero.battle }}
+              </div>
+
+              <p class="text-light small mb-3 line-clamp-3" style="display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.5;">
+                {{ hero.summary }}
+              </p>
+            </div>
+
+            {% if hero.quote %}
+              <div class="p-2 px-3 rounded mb-3 small fst-italic" style="background: rgba(255, 153, 51, 0.1); border-left: 3px solid var(--saffron); color: #ffe0b2;">
+                "{{ hero.quote }}"
+              </div>
+            {% endif %}
+          </div>
+
+          <!-- Footer Action Button -->
+          <div class="p-3 border-top border-secondary bg-dark text-center mt-auto">
+            <a href="{{ url_for('main.hero_detail', hero_id=hero.id) }}" class="btn btn-sm btn-army-outline w-100 fw-bold">
+              <i class="fas fa-scroll me-1"></i> Read Full Official Gazette Citation
+            </a>
+          </div>
+
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <!-- Bottom Tribute Banner -->
+  <div class="mt-5 p-4 rounded-4 text-center" style="background: rgba(16, 33, 21, 0.95); border: 1px solid var(--army-gold);">
+    <h5 class="fw-bold text-warning mb-1">
+      <i class="fas fa-star me-2"></i> "Yeh Dil Mange More!" — In Eternal Honour of 21 Bravehearts
+    </h5>
+    <p class="text-muted small mb-0">
+      Their names are carved in stone, their courage in our blood. Jai Hind Ki Sena salutes every recipient of the Param Vir Chakra.
+    </p>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const eraButtons = document.querySelectorAll('.era-btn');
+    const heroCards = document.querySelectorAll('.hero-card-wrapper');
+
+    eraButtons.forEach(btn => {
+      btn.addEventListener('click', function() {
+        const filter = this.getAttribute('data-filter');
+
+        eraButtons.forEach(b => {
+          b.classList.remove('active', 'btn-saffron');
+          b.classList.add('btn-army-outline');
+        });
+        this.classList.remove('btn-army-outline');
+        this.classList.add('active', 'btn-saffron');
+
+        heroCards.forEach(card => {
+          const era = card.getAttribute('data-era');
+          if (filter === 'all' || era === filter) {
+            card.style.display = '';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  });
+</script>
+{% endblock %}

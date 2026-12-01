@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+
+{% block title %}CBT Exam: {{ category.title }} | JAI HIND KI SENA 🇮🇳{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-lg-4 py-4">
+  
+  <!-- Top Exam Status Bar -->
+  <div class="card-tactical p-3 mb-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div>
+      <div class="d-flex align-items-center gap-2">
+        <span class="badge badge-saffron text-uppercase">{{ category.force_tag }}</span>
+        <h5 class="fw-bold text-white mb-0">{{ category.title }}</h5>
+      </div>
+      <small class="text-muted">Total Questions: {{ total_questions }} | Marks: {{ category.total_marks }}</small>
+    </div>
+
+    <!-- Timer and Status Counters -->
+    <div class="d-flex align-items-center gap-3">
+      <div class="d-none d-md-block text-end">
+        <small class="text-muted d-block text-uppercase" style="font-size: 0.7rem;">Answered</small>
+        <span class="fw-bold text-success"><span id="answeredCount">0</span> / {{ total_questions }}</span>
+      </div>
+
+      <div class="quiz-timer-box py-2 px-3">
+        <i class="fas fa-clock"></i>
+        <span id="timerDisplay">--:--</span>
+      </div>
+
+      <button type="button" class="btn btn-outline-danger btn-sm px-3" data-bs-toggle="modal" data-bs-target="#submitConfirmModal">
+        <i class="fas fa-check-circle me-1"></i> Submit Test
+      </button>
+    </div>
+  </div>
+
+  <form id="quizForm" method="POST" action="{{ url_for('quiz.submit_quiz', category_id=category.id) }}"
+        data-total-questions="{{ total_questions }}"
+        data-duration-minutes="{{ category.duration_minutes }}">
+    
+    <input type="hidden" name="time_taken_seconds" id="timeTakenInput" value="0">
+
+    <div class="row g-4">
+      <!-- Main Question Console (Left/Center) -->
+      <div class="col-lg-8 col-xl-9">
+        <div class="card-tactical p-4 p-md-5 h-100 d-flex flex-column justify-content-between">
+          
+          <div id="questionsContainer">
+            {% for q in questions %}
+            <div class="question-card {% if not loop.first %}d-none{% endif %}" data-index="{{ loop.index }}">
+              <!-- Question Header -->
+              <div class="d-flex justify-content-between align-items-center border-bottom border-secondary pb-3 mb-4">
+                <span class="badge bg-warning text-dark fs-6 px-3 py-2 fw-bold">
+                  Question {{ loop.index }} of {{ total_questions }}
+                </span>
+                <span class="badge bg-dark border border-secondary text-muted">
+                  +1.0 Mark | -0.33 Negative
+                </span>
+              </div>
+
+              <!-- Question Text -->
+              <h5 class="fw-semibold text-white mb-4 line-height-base" style="font-size: 1.25rem;">
+                {{ q.question_text }}
+              </h5>
+
+              <!-- Options -->
+              <div class="quiz-options-group mb-4">
+                <div class="mb-2">
+                  <input type="radio" name="question_{{ q.id }}" id="q_{{ q.id }}_A" value="A" class="quiz-option-radio d-none">
+                  <label class="quiz-option-label" for="q_{{ q.id }}_A">
+                    <span class="badge bg-dark border border-secondary text-warning me-2 px-2 py-1">A</span>
+                    {{ q.option_a }}
+                  </label>
+                </div>
+
+                <div class="mb-2">
+                  <input type="radio" name="question_{{ q.id }}" id="q_{{ q.id }}_B" value="B" class="quiz-option-radio d-none">
+                  <label class="quiz-option-label" for="q_{{ q.id }}_B">
+                    <span class="badge bg-dark border border-secondary text-warning me-2 px-2 py-1">B</span>
+                    {{ q.option_b }}
+                  </label>
+                </div>
+
+                <div class="mb-2">
+                  <input type="radio" name="question_{{ q.id }}" id="q_{{ q.id }}_C" value="C" class="quiz-option-radio d-none">
+                  <label class="quiz-option-label" for="q_{{ q.id }}_C">
+                    <span class="badge bg-dark border border-secondary text-warning me-2 px-2 py-1">C</span>
+                    {{ q.option_c }}
+                  </label>
+                </div>
+
+                <div class="mb-2">
+                  <input type="radio" name="question_{{ q.id }}" id="q_{{ q.id }}_D" value="D" class="quiz-option-radio d-none">
+                  <label class="quiz-option-label" for="q_{{ q.id }}_D">
+                    <span class="badge bg-dark border border-secondary text-warning me-2 px-2 py-1">D</span>
+                    {{ q.option_d }}
+                  </label>
+                </div>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+
+          <!-- Bottom Navigation Controls -->
+          <div class="d-flex justify-content-between align-items-center pt-4 border-top border-secondary mt-4">
+            <button type="button" class="btn btn-army-outline px-4" id="btnPrev">
+              <i class="fas fa-arrow-left me-2"></i> Previous
+            </button>
+            <button type="button" class="btn btn-saffron px-4" id="btnNext">
+              Next Question <i class="fas fa-arrow-right ms-2"></i>
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Right Side: Question Palette & Instructions -->
+      <div class="col-lg-4 col-xl-3">
+        <div class="card-tactical p-4 h-100">
+          <h6 class="fw-bold text-white text-uppercase mb-3 pb-2 border-bottom border-secondary">
+            <i class="fas fa-th me-2 text-warning"></i> Question Palette
+          </h6>
+
+          <!-- Question Numbers Grid -->
+          <div class="d-flex flex-wrap gap-1 mb-4" id="paletteGrid">
+            {% for q in questions %}
+            <button type="button" class="palette-btn" data-target-index="{{ loop.index }}">
+              {{ loop.index }}
+            </button>
+            {% endfor %}
+          </div>
+
+          <!-- Legend -->
+          <div class="small p-3 rounded bg-black border border-secondary mb-4">
+            <div class="fw-bold text-white text-uppercase mb-2" style="font-size: 0.75rem;">Palette Status Legend</div>
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <span class="palette-btn answered" style="width: 20px; height: 20px; margin: 0; font-size: 0.6rem;">✓</span>
+              <span class="text-muted">Answered</span>
+            </div>
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <span class="palette-btn active" style="width: 20px; height: 20px; margin: 0; font-size: 0.6rem;">•</span>
+              <span class="text-muted">Current Question</span>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <span class="palette-btn" style="width: 20px; height: 20px; margin: 0; font-size: 0.6rem;">-</span>
+              <span class="text-muted">Not Answered</span>
+            </div>
+          </div>
+
+          <div class="d-grid gap-2">
+            <button type="button" class="btn btn-saffron py-2 fw-bold" data-bs-toggle="modal" data-bs-target="#submitConfirmModal">
+              <i class="fas fa-paper-plane me-2"></i> Review &amp; Submit Test
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+
+<!-- Submit Confirmation Modal -->
+<div class="modal fade" id="submitConfirmModal" tabindex="-1" aria-labelledby="submitModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content bg-dark text-white border" style="border-color: var(--army-gold) !important;">
+      <div class="modal-header border-secondary">
+        <h5 class="modal-title fw-bold text-warning" id="submitModalLabel">
+          <i class="fas fa-flag me-2"></i> Confirm Test Submission
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body py-4">
+        <p class="mb-2">Are you sure you want to finalize and submit this mock test?</p>
+        <p class="small text-muted mb-0">
+          Your answers will be immediately evaluated against standard UPSC / defence answer keys.
+        </p>
+      </div>
+      <div class="modal-footer border-secondary">
+        <button type="button" class="btn btn-outline-light btn-sm" data-bs-dismiss="modal">Continue Test</button>
+        <button type="button" class="btn btn-saffron btn-sm px-4 fw-bold" onclick="document.getElementById('quizForm').submit();">
+          Yes, Submit Now
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/quiz.js') }}"></script>
+{% endblock %}

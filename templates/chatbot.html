@@ -1,0 +1,210 @@
+{% extends "base.html" %}
+
+{% block title %}Sena Mitra AI Assistant | JAI HIND KI SENA 🇮🇳{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  
+  <!-- Header Bar -->
+  <div class="card-tactical p-4 mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div class="d-flex align-items-center gap-3">
+        <div class="d-flex align-items-center justify-content-center rounded-circle" style="width: 56px; height: 56px; background: rgba(255, 153, 51, 0.2); border: 2px solid var(--saffron);">
+          <i class="fas fa-robot fs-3 text-warning"></i>
+        </div>
+        <div>
+          <div class="d-flex align-items-center gap-2">
+            <h3 class="fw-bold text-white mb-0">SENA MITRA AI</h3>
+            <span class="badge bg-success">Online &amp; Active</span>
+          </div>
+          <small class="text-muted">Interactive Intelligence Engine for SSB, Written Exams, Medicals &amp; Physicals</small>
+        </div>
+      </div>
+      <div class="d-flex gap-2">
+        <a href="{{ url_for('main.eligibility') }}" class="btn btn-sm btn-army-outline">
+          <i class="fas fa-calculator me-1"></i> Eligibility Calculator
+        </a>
+        <a href="{{ url_for('quiz.list_quizzes') }}" class="btn btn-sm btn-saffron">
+          <i class="fas fa-pen-nib me-1"></i> Mock Tests
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <!-- Left Column: Strategic Topics / Prompts -->
+    <div class="col-lg-4">
+      <div class="card-tactical p-4 h-100">
+        <h6 class="fw-bold text-warning text-uppercase mb-3 pb-2 border-bottom border-secondary">
+          <i class="fas fa-compass me-2"></i> Strategic Briefing Topics
+        </h6>
+
+        <p class="small text-muted mb-3">
+          Click any prompt below to query Sena Mitra regarding defence selection and training:
+        </p>
+
+        <div class="d-flex flex-column gap-2 mb-4">
+          <button class="btn btn-dark text-start border border-secondary text-light py-2 px-3 small page-prompt-btn"
+                  onclick="askSenaMitra('Explain the 5-day SSB interview procedure')">
+            <i class="fas fa-chevron-right text-warning me-2"></i> 5-Day SSB Selection Procedure
+          </button>
+          <button class="btn btn-dark text-start border border-secondary text-light py-2 px-3 small page-prompt-btn"
+                  onclick="askSenaMitra('What are the 15 Officer Like Qualities (OLQs)?')">
+            <i class="fas fa-chevron-right text-warning me-2"></i> 15 Officer Like Qualities (OLQs)
+          </button>
+          <button class="btn btn-dark text-start border border-secondary text-light py-2 px-3 small page-prompt-btn"
+                  onclick="askSenaMitra('Direct entries for engineering students (TGC and SSC Tech)')">
+            <i class="fas fa-chevron-right text-warning me-2"></i> Direct Entry for Engineers (TGC)
+          </button>
+          <button class="btn btn-dark text-start border border-secondary text-light py-2 px-3 small page-prompt-btn"
+                  onclick="askSenaMitra('UPSC CDS exam syllabus, marking scheme and IMA vs OTA')">
+            <i class="fas fa-chevron-right text-warning me-2"></i> UPSC CDS Exam Pattern &amp; OTA
+          </button>
+          <button class="btn btn-dark text-start border border-secondary text-light py-2 px-3 small page-prompt-btn"
+                  onclick="askSenaMitra('Where are Indian Army battalions posted across border sectors?')">
+            <i class="fas fa-chevron-right text-warning me-2"></i> Where Battalions are Posted &amp; Fronts
+          </button>
+          <button class="btn btn-dark text-start border border-secondary text-light py-2 px-3 small page-prompt-btn"
+                  onclick="askSenaMitra('What military training happens at NDA, IMA, HAWS, and CIJWS?')">
+            <i class="fas fa-chevron-right text-warning me-2"></i> Training Academies &amp; Warfare Schools
+          </button>
+          <button class="btn btn-dark text-start border border-secondary text-light py-2 px-3 small page-prompt-btn"
+                  onclick="askSenaMitra('What happens on a military base and what is the daily routine?')">
+            <i class="fas fa-chevron-right text-warning me-2"></i> Base Operations &amp; Cantonment Life
+          </button>
+          <button class="btn btn-dark text-start border border-secondary text-light py-2 px-3 small page-prompt-btn"
+                  onclick="askSenaMitra('Physical fitness 1.6 km run standards and pushup training')">
+            <i class="fas fa-chevron-right text-warning me-2"></i> Physical 1.6 km Run Standards
+          </button>
+          <button class="btn btn-dark text-start border border-secondary text-light py-2 px-3 small page-prompt-btn"
+                  onclick="askSenaMitra('Tell me about Captain Vikram Batra and Point 5140')">
+            <i class="fas fa-chevron-right text-warning me-2"></i> Captain Vikram Batra &amp; PVC
+          </button>
+        </div>
+
+        <div class="p-3 rounded bg-black border border-secondary small text-muted">
+          <i class="fas fa-shield-halved text-success me-1"></i>
+          <strong class="text-white">Officer's Tip:</strong> SSB assesses Manso (Mind), Vacho (Speech), and Karmo (Actions). Practice storytelling and group discussion consistently.
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Interactive Chat Console -->
+    <div class="col-lg-8">
+      <div class="card-tactical p-0 d-flex flex-column" style="height: 650px;">
+        
+        <!-- Console Top Bar -->
+        <div class="card-header-tactical px-4 py-3">
+          <div class="d-flex align-items-center gap-2">
+            <i class="fas fa-terminal text-warning"></i>
+            <span class="fw-bold text-white small text-uppercase">Encrypted Communication Link #SENAMITRA-01</span>
+          </div>
+          <span class="badge bg-dark border border-secondary text-warning">Version 2.0</span>
+        </div>
+
+        <!-- Chat Feed Area -->
+        <div class="p-4 flex-grow-1 overflow-auto d-flex flex-column gap-3" id="mainChatFeed" style="background: rgba(10, 19, 12, 0.95);">
+          
+          <div class="chat-bubble bot" style="max-width: 90%;">
+            <strong>Jai Hind, Cadet! 🇮🇳</strong><br>
+            I am <strong>Sena Mitra</strong>, your artificial intelligence defence counsellor. I am equipped to assist you with:
+            <ul class="mb-1 mt-2 ps-3 small">
+              <li>Comprehensive 5-day SSB psychological and GTO ground task blueprints.</li>
+              <li>Detailed explanation of the 4 Factor OLQ breakdown.</li>
+              <li>B.Tech direct TGC / SSC Tech SSB cutoffs and eligibility criteria.</li>
+              <li>1.6 km physical timing targets, chin-ups, pushups, and medical standards.</li>
+            </ul>
+            <span class="small text-warning">Type your question below or click any of the strategic topics on the left.</span>
+          </div>
+
+        </div>
+
+        <!-- Console Footer Input -->
+        <div class="p-3 border-top border-secondary bg-black">
+          <div class="input-group">
+            <input type="text" id="mainChatInput" class="form-control bg-dark text-white border-secondary py-2" placeholder="Ask Sena Mitra about SSB stages, exam tips, syllabus..." autocomplete="off">
+            <button class="btn btn-saffron px-4" id="mainChatSendBtn" type="button">
+              <i class="fas fa-paper-plane me-2"></i> Transmit
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  function parseMD(text) {
+    let html = text
+      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*(.*?)\*/g, '<em>$1</em>')
+      .replace(/`([^`]+)`/g, '<code class="text-warning">$1</code>');
+    html = html.replace(/^[ \t]*[-*][ \t]+(.*)$/gm, '<li>$1</li>');
+    html = html.replace(/(<li>[\s\S]*?<\/li>)/g, '<ul class="mb-2 ps-3">$1</ul>');
+    html = html.replace(/^[ \t]*(\d+)\.[ \t]+(.*)$/gm, '<li>$2</li>');
+    html = html.replace(/(<li>[\s\S]*?<\/li>)/g, '<ol class="mb-2 ps-3">$1</ol>');
+    html = html.replace(/\n\n+/g, '<br><br>');
+    return html;
+  }
+
+  function appendPageMessage(sender, text) {
+    const feed = document.getElementById('mainChatFeed');
+    const bubble = document.createElement('div');
+    bubble.className = `chat-bubble ${sender}`;
+    bubble.style.maxWidth = '90%';
+    if (sender === 'bot') {
+      bubble.innerHTML = parseMD(text);
+    } else {
+      bubble.textContent = text;
+    }
+    feed.appendChild(bubble);
+    feed.scrollTop = feed.scrollHeight;
+  }
+
+  function askSenaMitra(query) {
+    const input = document.getElementById('mainChatInput');
+    input.value = query;
+    sendPageMessage();
+  }
+
+  function sendPageMessage() {
+    const input = document.getElementById('mainChatInput');
+    const feed = document.getElementById('mainChatFeed');
+    const text = input.value.trim();
+    if (!text) return;
+
+    appendPageMessage('user', text);
+    input.value = '';
+
+    const typing = document.createElement('div');
+    typing.className = 'chat-bubble bot';
+    typing.innerHTML = '<span class="spinner-grow spinner-grow-sm text-warning me-1"></span> Sena Mitra analyzing defence intelligence...';
+    feed.appendChild(typing);
+    feed.scrollTop = feed.scrollHeight;
+
+    fetch('/chatbot/api/ask', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: text })
+    })
+    .then(res => res.json())
+    .then(data => {
+      typing.remove();
+      appendPageMessage('bot', data.reply);
+    })
+    .catch(err => {
+      typing.remove();
+      appendPageMessage('bot', 'Communication link disconnected. Please retry.');
+    });
+  }
+
+  document.getElementById('mainChatSendBtn').addEventListener('click', sendPageMessage);
+  document.getElementById('mainChatInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') sendPageMessage();
+  });
+</script>
+{% endblock %}

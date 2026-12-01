@@ -1,0 +1,149 @@
+/* ========================================================
+   Cadet & Admin Dashboard Styling
+   ======================================================== */
+
+.dashboard-container {
+  padding: 2rem 0 4rem 0;
+}
+
+.profile-card {
+  background: linear-gradient(145deg, #122818 0%, #0d1a10 100%);
+  border: 1px solid var(--army-gold);
+  border-radius: 14px;
+  padding: 1.8rem;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+.rank-badge-lg {
+  width: 72px;
+  height: 72px;
+  background: rgba(255, 153, 51, 0.15);
+  border: 2px solid var(--saffron);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: var(--saffron);
+  margin-bottom: 1rem;
+}
+
+.metric-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 1.4rem;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.metric-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--saffron);
+}
+
+.metric-icon-box {
+  width: 54px;
+  height: 54px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+}
+
+.icon-orange {
+  background: rgba(255, 153, 51, 0.2);
+  color: var(--saffron);
+  border: 1px solid rgba(255, 153, 51, 0.4);
+}
+
+.icon-green {
+  background: rgba(19, 136, 8, 0.2);
+  color: #2ecc71;
+  border: 1px solid rgba(46, 204, 113, 0.4);
+}
+
+.icon-blue {
+  background: rgba(52, 152, 219, 0.2);
+  color: #3498db;
+  border: 1px solid rgba(52, 152, 219, 0.4);
+}
+
+.icon-gold {
+  background: rgba(212, 175, 55, 0.2);
+  color: var(--army-gold);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+}
+
+.progress-tactical {
+  background: #08100a;
+  border-radius: 6px;
+  height: 12px;
+  overflow: hidden;
+  border: 1px solid var(--card-border);
+}
+
+.progress-bar-saffron {
+  background: linear-gradient(90deg, #e65100, #ff9933);
+}
+
+.progress-bar-green {
+  background: linear-gradient(90deg, #0e6b0e, #2ecc71);
+}
+
+/* Custom Table in Dark Theme */
+.table-tactical {
+  color: #e4eee6;
+  vertical-align: middle;
+  border-color: rgba(46, 89, 58, 0.5);
+}
+
+.table-tactical th {
+  background: rgba(10, 19, 12, 0.95);
+  color: var(--army-gold);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  padding: 12px 14px;
+  border-bottom: 2px solid var(--card-border);
+}
+
+.table-tactical td {
+  padding: 12px 14px;
+  background: rgba(16, 33, 21, 0.5);
+  border-bottom: 1px solid rgba(46, 89, 58, 0.3);
+}
+
+.table-tactical tr:hover td {
+  background: rgba(27, 56, 35, 0.7);
+}
+
+/* Admin Sidebar Navigation */
+.admin-sidebar {
+  background: var(--army-deep);
+  border-right: 1px solid var(--card-border);
+  min-height: calc(100vh - 120px);
+  padding: 1.5rem 0;
+}
+
+.admin-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  color: #c9d8cc;
+  text-decoration: none;
+  font-weight: 500;
+  border-left: 3px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.admin-nav-item:hover, .admin-nav-item.active {
+  background: rgba(255, 153, 51, 0.12);
+  color: var(--saffron);
+  border-left-color: var(--saffron);
+}

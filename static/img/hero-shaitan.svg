@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 360" width="100%" height="100%">
+  <defs>
+    <linearGradient id="shaitanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#24331e"/>
+      <stop offset="100%" stop-color="#0b130a"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="360" rx="12" fill="url(#shaitanGrad)"/>
+  <rect x="8" y="8" width="284" height="344" rx="8" fill="none" stroke="#FF9933" stroke-width="2" stroke-opacity="0.4"/>
+  
+  <!-- Chushul Rezang La ridge -->
+  <polygon points="10,195 90,130 160,165 230,105 290,160 290,260 10,260" fill="#2d3b24" opacity="0.5"/>
+  <text x="150" y="65" fill="#c5a059" font-family="Arial, sans-serif" font-size="11" font-weight="bold" letter-spacing="2" text-anchor="middle">REZANG LA • CHUSHUL 1962</text>
+
+  <!-- Major in Winter Combat Greatcoat with Peak Cap -->
+  <circle cx="150" cy="115" r="50" fill="#1b2a1a"/>
+  <!-- Peak Cap -->
+  <path d="M 90 90 C 90 65, 175 55, 210 80 L 220 95 C 180 100, 120 100, 90 90 Z" fill="#182317"/>
+  <rect x="100" y="90" width="100" height="8" fill="#d4af37" rx="2"/>
+  <circle cx="150" cy="80" r="6" fill="#d4af37"/>
+  <!-- Face tone -->
+  <circle cx="150" cy="122" r="35" fill="#a48060"/>
+  <!-- Moustache -->
+  <path d="M 130 135 Q 150 142 170 135" stroke="#1b1c1a" stroke-width="3" fill="none"/>
+  <!-- Trench Overcoat -->
+  <path d="M 45 250 L 85 170 L 140 185 L 150 205 L 160 185 L 215 170 L 255 250 Z" fill="#384931"/>
+  <!-- Overcoat Lapels -->
+  <polygon points="85,170 140,210 120,240 65,240" fill="#2b3b24"/>
+  <polygon points="215,170 160,210 180,240 235,240" fill="#2b3b24"/>
+
+  <!-- PVC Ribbon Bar -->
+  <rect x="110" y="255" width="80" height="16" rx="2" fill="#581845" stroke="#d4af37" stroke-width="1"/>
+  <circle cx="150" cy="263" r="4" fill="#d4af37"/>
+
+  <!-- Plaque Title -->
+  <rect x="20" y="290" width="260" height="50" rx="6" fill="#0c170e" stroke="#c5a059" stroke-width="1.5"/>
+  <text x="150" y="312" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="bold" font-size="14" text-anchor="middle">MAJOR SHAITAN SINGH</text>
+  <text x="150" y="330" fill="#FF9933" font-family="Arial, sans-serif" font-weight="bold" font-size="11" text-anchor="middle">PARAM VIR CHAKRA • 13 KUMAON</text>
+</svg>

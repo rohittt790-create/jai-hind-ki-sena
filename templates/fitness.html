@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+
+{% block title %}Physical Fitness &amp; Medical Preparation Guide | JAI HIND KI SENA{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="text-center mb-5">
+    <span class="badge badge-saffron text-uppercase">Standard Military Conditioning</span>
+    <h1 class="fw-bold text-white mt-2">Physical Fitness &amp; Medical Preparation Guide</h1>
+    <p class="text-muted mx-auto" style="max-width: 720px;">
+      Master the 1.6 km running benchmarks, calisthenics requirements, and SSB obstacle courses with our 14-day conditioning program and military medical checklist.
+    </p>
+  </div>
+
+  <!-- Physical Efficiency Benchmarks -->
+  <div class="row g-4 mb-5">
+    <div class="col-lg-3 col-md-6">
+      <div class="card-tactical p-4 text-center h-100">
+        <div class="stat-num text-warning mb-2"><i class="fas fa-person-running"></i></div>
+        <h5 class="fw-bold text-white mb-2">1.6 KM (1 Mile) Run</h5>
+        <div class="badge bg-success mb-3">Group I: &lt; 5m 30s (60 Marks)</div>
+        <p class="text-muted small">
+          Group II: 5m 31s - 5m 45s (48 Marks). Above 5m 45s is disqualified in rally standards.
+        </p>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+      <div class="card-tactical p-4 text-center h-100">
+        <div class="stat-num text-success mb-2"><i class="fas fa-dumbbell"></i></div>
+        <h5 class="fw-bold text-white mb-2">Beam (Pull-Ups)</h5>
+        <div class="badge bg-success mb-3">10 Pull-Ups (40 Marks)</div>
+        <p class="text-muted small">
+          9 = 33 marks, 8 = 27 marks, 7 = 21 marks, 6 = 16 marks. Strict dead-hang form.
+        </p>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+      <div class="card-tactical p-4 text-center h-100">
+        <div class="stat-num text-info mb-2"><i class="fas fa-arrows-split-up-and-left"></i></div>
+        <h5 class="fw-bold text-white mb-2">9-Foot Ditch Jump</h5>
+        <div class="badge bg-info text-dark mb-3">Mandatory Clearance</div>
+        <p class="text-muted small">
+          Tested across Army recruitment rallies and SSB Individual Obstacles (IO). No hesitation allowed.
+        </p>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+      <div class="card-tactical p-4 text-center h-100">
+        <div class="stat-num text-primary mb-2"><i class="fas fa-shoe-prints"></i></div>
+        <h5 class="fw-bold text-white mb-2">Zig-Zag Balance</h5>
+        <div class="badge bg-primary mb-3">Qualifying Standard</div>
+        <p class="text-muted small">
+          Tests neuromuscular coordination, vestibular balance, and agility over narrow suspended beams.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive BMI & Fitness Readiness Calculator -->
+  <div class="row g-4 mb-5">
+    <div class="col-lg-6">
+      <div class="card-tactical p-4 h-100">
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <i class="fas fa-calculator text-warning fa-lg"></i>
+          <h4 class="fw-bold text-white mb-0">Cadet BMI &amp; Weight Standards Calculator</h4>
+        </div>
+        <p class="text-muted small mb-4">
+          Calculate your Body Mass Index (BMI). In Armed Forces medical boards, acceptable BMI is generally between <strong>18.5 and 25.0</strong>.
+        </p>
+
+        <div class="mb-3">
+          <label class="form-label text-light small fw-bold">Height (in Centimeters)</label>
+          <input type="number" id="calcHeight" class="form-control bg-dark text-white border-secondary" placeholder="e.g. 175" value="175">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label text-light small fw-bold">Weight (in Kilograms)</label>
+          <input type="number" id="calcWeight" class="form-control bg-dark text-white border-secondary" placeholder="e.g. 68" value="68">
+        </div>
+
+        <button type="button" class="btn btn-saffron w-100" id="btnCalculateBmi">
+          <i class="fas fa-heart-pulse me-1"></i> Calculate Medical BMI Status
+        </button>
+
+        <div id="bmiResultBox" class="p-3 rounded mt-3 bg-dark border border-secondary text-center">
+          <span class="small text-muted d-block">Calculated BMI</span>
+          <span class="fs-3 fw-bold text-warning" id="bmiValue">22.2</span>
+          <span class="badge bg-success ms-2" id="bmiStatus">Normal / Medically Fit</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Medical Standards Quick Card -->
+    <div class="col-lg-6">
+      <div class="card-tactical p-4 h-100">
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <i class="fas fa-stethoscope text-info fa-lg"></i>
+          <h4 class="fw-bold text-white mb-0">Defence Medical Examination Criteria</h4>
+        </div>
+        <ul class="list-unstyled small text-light mb-0">
+          <li class="mb-3 p-2 rounded bg-dark border border-secondary">
+            <strong class="text-warning"><i class="fas fa-eye me-2"></i> Eyesight &amp; Vision:</strong><br>
+            <span class="text-muted">Army/Navy allow up to -2.5D myopia corrected to 6/6. Air Force Flying Branch mandates strict 6/6 uncorrected vision without specs.</span>
+          </li>
+          <li class="mb-3 p-2 rounded bg-dark border border-secondary">
+            <strong class="text-warning"><i class="fas fa-ruler-vertical me-2"></i> Minimum Height Requirements:</strong><br>
+            <span class="text-muted">Male Army: 157.5 cm (152 cm for Gorkhas/Northeast). Air Force Flying Branch: 162.5 cm. Female Aspirants: 152 cm.</span>
+          </li>
+          <li class="p-2 rounded bg-dark border border-secondary">
+            <strong class="text-warning"><i class="fas fa-pen-nib me-2"></i> Permanent Tattoo Policy:</strong><br>
+            <span class="text-muted">Allowed strictly on inner aspect of forearm and back of palm only. Tattoos on chest, neck, or offensive symbols lead to direct medical disqualification.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 14-Day Tactical Training Regimen Table -->
+  <div class="card-tactical p-4">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <div>
+        <span class="badge badge-saffron text-uppercase">Cadet Physical Protocol</span>
+        <h3 class="fw-bold text-white mt-1">14-Day Physical Conditioning Regimen</h3>
+      </div>
+      <span class="badge bg-dark border border-secondary text-success"><i class="fas fa-bolt me-1"></i> Progressive Overload</span>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-tactical table-hover">
+        <thead>
+          <tr>
+            <th>Day</th>
+            <th>Primary Conditioning Focus</th>
+            <th>Morning Routine (Endurance &amp; Speed)</th>
+            <th>Evening Routine (Core &amp; Pull Strength)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="fw-bold text-warning">Day 1 &amp; 8</td>
+            <td>Aerobic Base Building</td>
+            <td>3.5 km Easy Pace Jogging (Zone 2) + Dynamic Stretching</td>
+            <td>Push-ups (3x15) + Planks (3x45s)</td>
+          </tr>
+          <tr>
+            <td class="fw-bold text-warning">Day 2 &amp; 9</td>
+            <td>1.6 km Race Pace Sprints</td>
+            <td>400m x 4 Interval Sprints with 90s rest between sets</td>
+            <td>Pull-ups / Chin-ups (5x4) + Dips (3x12)</td>
+          </tr>
+          <tr>
+            <td class="fw-bold text-warning">Day 3 &amp; 10</td>
+            <td>Lower Body Explosiveness</td>
+            <td>Jump Squats (4x20), Lunges (4x15), Calf Raises</td>
+            <td>Abdominal Crunches (3x25) + Leg Raises</td>
+          </tr>
+          <tr>
+            <td class="fw-bold text-warning">Day 4 &amp; 11</td>
+            <td>Tempo &amp; Agility Run</td>
+            <td>2.4 km Timed Run + Zig-Zag cone shuttles</td>
+            <td>Wide Push-ups (4x15) + Mountain Climbers</td>
+          </tr>
+          <tr>
+            <td class="fw-bold text-warning">Day 5 &amp; 12</td>
+            <td>Upper Body Calisthenics</td>
+            <td>2 km Warm-up Run + 5x100m Strides</td>
+            <td>Max Effort Pull-ups to failure (5 sets)</td>
+          </tr>
+          <tr>
+            <td class="fw-bold text-warning">Day 6 &amp; 13</td>
+            <td>Mock 1.6 km Simulation</td>
+            <td>Strict 1.6 km Timed Trial (Record your time!)</td>
+            <td>Active stretching, yoga, and hydration</td>
+          </tr>
+          <tr class="table-dark">
+            <td class="fw-bold text-success">Day 7 &amp; 14</td>
+            <td>Active Recovery</td>
+            <td>20-Minute Light Mobility Walk + Foam Rolling</td>
+            <td>Mental prep, reading defence current affairs</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const btn = document.getElementById('btnCalculateBmi');
+  if (btn) {
+    btn.addEventListener('click', function() {
+      const h = parseFloat(document.getElementById('calcHeight').value) / 100;
+      const w = parseFloat(document.getElementById('calcWeight').value);
+      if (h > 0 && w > 0) {
+        const bmi = (w / (h * h)).toFixed(1);
+        document.getElementById('bmiValue').textContent = bmi;
+        const statusEl = document.getElementById('bmiStatus');
+        if (bmi < 18.5) {
+          statusEl.textContent = 'Underweight (Build Muscle)';
+          statusEl.className = 'badge bg-warning text-dark ms-2';
+        } else if (bmi <= 25.0) {
+          statusEl.textContent = 'Ideal Armed Forces Category';
+          statusEl.className = 'badge bg-success ms-2';
+        } else if (bmi <= 28.0) {
+          statusEl.textContent = 'Overweight (Reduce Fat % for SSB)';
+          statusEl.className = 'badge bg-warning text-dark ms-2';
+        } else {
+          statusEl.textContent = 'Obese (Medically Unfit)';
+          statusEl.className = 'badge bg-danger ms-2';
+        }
+      }
+    });
+  }
+});
+</script>
+{% endblock %}

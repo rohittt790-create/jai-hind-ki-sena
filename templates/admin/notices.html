@@ -1,0 +1,256 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Recruitment Notices | JAI HIND KI SENA 🇮🇳{% endblock %}
+
+{% block content %}
+<div class="dashboard-container container">
+  
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+    <div>
+      <div class="d-flex align-items-center gap-2 mb-1">
+        <a href="{{ url_for('admin.index') }}" class="text-warning text-decoration-none small">
+          <i class="fas fa-arrow-left me-1"></i> HQ Console
+        </a>
+        <span class="text-muted">/</span>
+        <span class="text-muted small">Official Notices</span>
+      </div>
+      <h3 class="fw-bold text-white mb-0">Defence Recruitment Notifications Manager</h3>
+    </div>
+    <button class="btn btn-saffron" data-bs-toggle="modal" data-bs-target="#createNoticeModal">
+      <i class="fas fa-plus-circle me-1"></i> Publish New Notification
+    </button>
+  </div>
+
+  <!-- Notices Table -->
+  <div class="card-tactical p-4">
+    <div class="table-responsive">
+      <table class="table table-tactical table-hover align-middle">
+        <thead>
+          <tr class="text-muted small text-uppercase border-secondary">
+            <th>Branch</th>
+            <th>Title &amp; Entry</th>
+            <th>Age Limits</th>
+            <th>Education / Eligibility</th>
+            <th>Dates</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for n in notices %}
+          <tr>
+            <td>
+              <span class="badge 
+                {% if 'Army' in n.force_branch %}badge-army
+                {% elif 'Navy' in n.force_branch %}badge-navy
+                {% elif 'Air' in n.force_branch %}badge-airforce
+                {% else %}badge-saffron{% endif %} text-uppercase">
+                {{ n.force_branch }}
+              </span>
+            </td>
+            <td>
+              <div class="fw-bold text-white">{{ n.title }}</div>
+              <small class="text-warning">{{ n.entry_name }} • {{ n.notification_type }}</small>
+            </td>
+            <td class="small">{{ n.age_min }} – {{ n.age_max }} Yrs</td>
+            <td class="small text-muted text-truncate" style="max-width: 200px;">{{ n.qualification }}</td>
+            <td class="small text-muted">
+              <div>Start: {{ n.application_start or 'TBA' }}</div>
+              <div>End: <strong class="text-danger">{{ n.application_end or 'TBA' }}</strong></div>
+            </td>
+            <td>
+              <span class="badge {% if n.status == 'Active' %}bg-success{% elif n.status == 'Upcoming' %}bg-info text-dark{% else %}bg-secondary{% endif %}">
+                {{ n.status }}
+              </span>
+            </td>
+            <td>
+              <div class="d-flex gap-2">
+                <button class="btn btn-sm btn-outline-warning" data-bs-toggle="modal" data-bs-target="#editModal{{ n.id }}" title="Edit Notice">
+                  <i class="fas fa-pencil"></i>
+                </button>
+                <form method="POST" action="{{ url_for('admin.delete_notice', notice_id=n.id) }}" onsubmit="return confirm('Delete recruitment notice {{ n.title }}?');">
+                  <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete Notice">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </form>
+              </div>
+            </td>
+          </tr>
+
+          <!-- Edit Modal for notice -->
+          <div class="modal fade" id="editModal{{ n.id }}" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered">
+              <div class="modal-content bg-dark text-white border" style="border-color: var(--army-gold) !important;">
+                <div class="modal-header border-secondary">
+                  <h5 class="modal-title fw-bold text-warning">Edit Notice: {{ n.entry_name }}</h5>
+                  <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <form method="POST" action="{{ url_for('admin.edit_notice', notice_id=n.id) }}">
+                  <div class="modal-body py-3">
+                    <div class="row g-3">
+                      <div class="col-md-8">
+                        <label class="form-label small fw-bold">Title</label>
+                        <input type="text" name="title" class="form-control bg-dark text-white border-secondary" value="{{ n.title }}" required>
+                      </div>
+                      <div class="col-md-4">
+                        <label class="form-label small fw-bold">Force Branch</label>
+                        <select name="force_branch" class="form-select bg-dark text-white border-secondary">
+                          <option value="Indian Army" {% if n.force_branch == 'Indian Army' %}selected{% endif %}>Indian Army</option>
+                          <option value="Indian Navy" {% if n.force_branch == 'Indian Navy' %}selected{% endif %}>Indian Navy</option>
+                          <option value="Indian Air Force" {% if n.force_branch == 'Indian Air Force' %}selected{% endif %}>Indian Air Force</option>
+                          <option value="Tri-Services" {% if n.force_branch == 'Tri-Services' %}selected{% endif %}>Tri-Services</option>
+                        </select>
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label small fw-bold">Entry Name</label>
+                        <input type="text" name="entry_name" class="form-control bg-dark text-white border-secondary" value="{{ n.entry_name }}" required>
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label small fw-bold">Notification Type</label>
+                        <select name="notification_type" class="form-select bg-dark text-white border-secondary">
+                          <option value="Officer Entry" {% if n.notification_type == 'Officer Entry' %}selected{% endif %}>Officer Entry</option>
+                          <option value="Direct Engineering Entry" {% if n.notification_type == 'Direct Engineering Entry' %}selected{% endif %}>Direct Engineering Entry</option>
+                          <option value="Agniveer (Other Ranks)" {% if n.notification_type == 'Agniveer (Other Ranks)' %}selected{% endif %}>Agniveer (Other Ranks)</option>
+                          <option value="Territorial Army" {% if n.notification_type == 'Territorial Army' %}selected{% endif %}>Territorial Army</option>
+                        </select>
+                      </div>
+                      <div class="col-md-3">
+                        <label class="form-label small fw-bold">Min Age</label>
+                        <input type="number" step="0.5" name="age_min" class="form-control bg-dark text-white border-secondary" value="{{ n.age_min }}" required>
+                      </div>
+                      <div class="col-md-3">
+                        <label class="form-label small fw-bold">Max Age</label>
+                        <input type="number" step="0.5" name="age_max" class="form-control bg-dark text-white border-secondary" value="{{ n.age_max }}" required>
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label small fw-bold">Status</label>
+                        <select name="status" class="form-select bg-dark text-white border-secondary">
+                          <option value="Active" {% if n.status == 'Active' %}selected{% endif %}>Active</option>
+                          <option value="Upcoming" {% if n.status == 'Upcoming' %}selected{% endif %}>Upcoming</option>
+                          <option value="Closed" {% if n.status == 'Closed' %}selected{% endif %}>Closed</option>
+                        </select>
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label small fw-bold">App Start Date</label>
+                        <input type="date" name="application_start" class="form-control bg-dark text-white border-secondary" value="{{ n.application_start or '' }}">
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label small fw-bold">App End Date</label>
+                        <input type="date" name="application_end" class="form-control bg-dark text-white border-secondary" value="{{ n.application_end or '' }}">
+                      </div>
+                      <div class="col-12">
+                        <label class="form-label small fw-bold">Educational Qualification</label>
+                        <input type="text" name="qualification" class="form-control bg-dark text-white border-secondary" value="{{ n.qualification }}" required>
+                      </div>
+                      <div class="col-12">
+                        <label class="form-label small fw-bold">Official Application Link</label>
+                        <input type="url" name="official_link" class="form-control bg-dark text-white border-secondary" value="{{ n.official_link }}" required>
+                      </div>
+                      <div class="col-12">
+                        <label class="form-label small fw-bold">Brief Description &amp; Details</label>
+                        <textarea name="description" rows="3" class="form-control bg-dark text-white border-secondary">{{ n.description }}</textarea>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="modal-footer border-secondary">
+                    <button type="button" class="btn btn-outline-light btn-sm" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-saffron btn-sm fw-bold">Update Notice</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- Create Notice Modal -->
+<div class="modal fade" id="createNoticeModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content bg-dark text-white border" style="border-color: var(--army-gold) !important;">
+      <div class="modal-header border-secondary">
+        <h5 class="modal-title fw-bold text-warning">
+          <i class="fas fa-plus-circle me-2"></i> Publish New Recruitment Notification
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <form method="POST" action="{{ url_for('admin.create_notice') }}">
+        <div class="modal-body py-3">
+          <div class="row g-3">
+            <div class="col-md-8">
+              <label class="form-label small fw-bold">Notification Title *</label>
+              <input type="text" name="title" class="form-control bg-dark text-white border-secondary" placeholder="e.g. UPSC CDS-I 2026 Examination" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-bold">Force Branch *</label>
+              <select name="force_branch" class="form-select bg-dark text-white border-secondary" required>
+                <option value="Indian Army">Indian Army</option>
+                <option value="Indian Navy">Indian Navy</option>
+                <option value="Indian Air Force">Indian Air Force</option>
+                <option value="Tri-Services">Tri-Services (NDA / CDS)</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">Entry Name *</label>
+              <input type="text" name="entry_name" class="form-control bg-dark text-white border-secondary" placeholder="e.g. Combined Defence Services" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">Notification Type *</label>
+              <select name="notification_type" class="form-select bg-dark text-white border-secondary" required>
+                <option value="Officer Entry">Officer Entry</option>
+                <option value="Direct Engineering Entry">Direct Engineering Entry</option>
+                <option value="Agniveer (Other Ranks)">Agniveer (Other Ranks)</option>
+                <option value="Territorial Army">Territorial Army</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label small fw-bold">Min Age *</label>
+              <input type="number" step="0.5" name="age_min" class="form-control bg-dark text-white border-secondary" value="19" required>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label small fw-bold">Max Age *</label>
+              <input type="number" step="0.5" name="age_max" class="form-control bg-dark text-white border-secondary" value="25" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">Status *</label>
+              <select name="status" class="form-select bg-dark text-white border-secondary">
+                <option value="Active" selected>Active</option>
+                <option value="Upcoming">Upcoming</option>
+                <option value="Closed">Closed</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">Application Start Date</label>
+              <input type="date" name="application_start" class="form-control bg-dark text-white border-secondary">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">Application End Date</label>
+              <input type="date" name="application_end" class="form-control bg-dark text-white border-secondary">
+            </div>
+            <div class="col-12">
+              <label class="form-label small fw-bold">Educational Qualification *</label>
+              <input type="text" name="qualification" class="form-control bg-dark text-white border-secondary" placeholder="e.g. Degree of a recognized University or B.Tech equivalent" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label small fw-bold">Official Application Portal Link *</label>
+              <input type="url" name="official_link" class="form-control bg-dark text-white border-secondary" placeholder="https://upsconline.nic.in" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label small fw-bold">Description &amp; Highlights</label>
+              <textarea name="description" rows="3" class="form-control bg-dark text-white border-secondary" placeholder="Summary of vacancies, training academies (IMA/OTA/INA/AFA)..."></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer border-secondary">
+          <button type="button" class="btn btn-outline-light btn-sm" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-saffron btn-sm fw-bold">Publish Notice</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

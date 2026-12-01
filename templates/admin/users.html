@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Cadets &amp; Officers | JAI HIND KI SENA 🇮🇳{% endblock %}
+
+{% block content %}
+<div class="dashboard-container container">
+  
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+    <div>
+      <div class="d-flex align-items-center gap-2 mb-1">
+        <a href="{{ url_for('admin.index') }}" class="text-warning text-decoration-none small">
+          <i class="fas fa-arrow-left me-1"></i> HQ Console
+        </a>
+        <span class="text-muted">/</span>
+        <span class="text-muted small">Cadet Roster</span>
+      </div>
+      <h3 class="fw-bold text-white mb-0">Cadet &amp; User Accounts Management</h3>
+    </div>
+    <span class="badge badge-saffron fs-6 px-3 py-2">
+      Total Registered: {{ users|length }}
+    </span>
+  </div>
+
+  <div class="card-tactical p-4">
+    <div class="table-responsive">
+      <table class="table table-tactical table-hover align-middle">
+        <thead>
+          <tr class="text-muted small text-uppercase border-secondary">
+            <th>ID</th>
+            <th>Name &amp; Email</th>
+            <th>Contact</th>
+            <th>Target Entry</th>
+            <th>Education</th>
+            <th>Readiness</th>
+            <th>Role</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for u in users %}
+          <tr>
+            <td class="text-muted small">#{{ u.id }}</td>
+            <td>
+              <div class="fw-bold text-white">{{ u.name }}</div>
+              <div class="text-muted small">{{ u.email }}</div>
+            </td>
+            <td class="small">{{ u.phone or '-' }}</td>
+            <td><span class="badge bg-dark border border-secondary text-warning">{{ u.target_entry }}</span></td>
+            <td class="small text-muted">{{ u.education }}</td>
+            <td class="small">
+              <div>Phy: <strong class="text-warning">{{ u.physical_score or 0 }}</strong></div>
+              <div>Wri: <strong class="text-success">{{ u.written_prep_percent or 0 }}%</strong></div>
+            </td>
+            <td>
+              <span class="badge {% if u.role == 'admin' %}bg-danger{% else %}bg-success{% endif %} text-uppercase">
+                {{ u.role }}
+              </span>
+            </td>
+            <td>
+              <div class="d-flex gap-2">
+                <!-- Toggle Role Form -->
+                {% if u.id != session.get('user_id') %}
+                <form method="POST" action="{{ url_for('admin.toggle_user_role', user_id=u.id) }}">
+                  <button type="submit" class="btn btn-sm btn-outline-warning" title="Toggle Admin/Aspirant Role">
+                    <i class="fas fa-shield-halved"></i>
+                  </button>
+                </form>
+                
+                <!-- Delete User Form -->
+                <form method="POST" action="{{ url_for('admin.delete_user', user_id=u.id) }}" onsubmit="return confirm('Are you sure you want to permanently remove cadet {{ u.name }}?');">
+                  <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete User">
+                    <i class="fas fa-trash-can"></i>
+                  </button>
+                </form>
+                {% else %}
+                <span class="badge bg-secondary">Current Session</span>
+                {% endif %}
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

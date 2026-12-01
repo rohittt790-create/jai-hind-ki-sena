@@ -1,0 +1,464 @@
+/* ========================================================
+   JAI HIND KI SENA 🇮🇳 - Military Modern Tactical Theme
+   ======================================================== */
+
+:root {
+  --army-dark: #0a130c;
+  --army-deep: #102115;
+  --army-olive: #1b3823;
+  --army-accent: #2e593a;
+  --army-gold: #d4af37;
+  --army-gold-light: #f7d570;
+  --saffron: #FF9933;
+  --saffron-dark: #e65100;
+  --navy-india: #000080;
+  --india-green: #138808;
+  --text-primary: #FFFFFF;
+  --text-muted: #9fb3a3;
+  --card-bg: rgba(16, 33, 21, 0.85);
+  --card-border: rgba(46, 89, 58, 0.6);
+  --glass-bg: rgba(10, 19, 12, 0.88);
+  --font-heading: 'Rajdhani', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+  background-color: var(--army-dark);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* Tricolor Top Banner */
+.tricolor-stripe {
+  height: 4px;
+  background: linear-gradient(90deg, var(--saffron) 33%, #FFFFFF 33%, #FFFFFF 66%, var(--india-green) 66%);
+  width: 100%;
+}
+
+/* Navbar */
+.navbar-army {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+  padding: 0.8rem 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.navbar-brand {
+  font-weight: 800;
+  font-size: 1.45rem;
+  letter-spacing: 1.5px;
+  color: #FFFFFF !important;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-crest {
+  width: 38px;
+  height: 38px;
+  filter: drop-shadow(0 0 6px rgba(255, 153, 51, 0.5));
+}
+
+.nav-link {
+  color: #d1dfd4 !important;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  padding: 0.5rem 1rem !important;
+  transition: all 0.2s ease;
+  border-radius: 4px;
+}
+
+.nav-link:hover, .nav-link.active {
+  color: var(--saffron) !important;
+  background: rgba(255, 153, 51, 0.1);
+}
+
+.btn-saffron {
+  background: linear-gradient(135deg, var(--saffron) 0%, var(--saffron-dark) 100%);
+  color: #FFFFFF !important;
+  font-weight: 600;
+  border: none;
+  box-shadow: 0 4px 14px rgba(230, 81, 0, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-saffron:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(230, 81, 0, 0.6);
+}
+
+.btn-army-outline {
+  border: 1px solid var(--army-gold);
+  color: var(--army-gold) !important;
+  background: transparent;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-army-outline:hover {
+  background: var(--army-gold);
+  color: #0a130c !important;
+}
+
+/* Hero Section */
+.hero-section {
+  position: relative;
+  background: url('/static/img/hero-bg.svg') center/cover no-repeat;
+  padding: 6rem 1rem 5rem 1rem;
+  border-bottom: 2px solid rgba(255, 153, 51, 0.3);
+  overflow: hidden;
+}
+
+.hero-motto {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--saffron);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  display: inline-block;
+  background: rgba(255, 153, 51, 0.12);
+  padding: 4px 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 153, 51, 0.3);
+}
+
+.hero-title {
+  font-size: 3.2rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+  line-height: 1.15;
+  margin-bottom: 1.2rem;
+  background: linear-gradient(180deg, #FFFFFF 20%, #e2ece4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  max-width: 650px;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+/* Stats Counter Row */
+.stats-strip {
+  background: rgba(14, 27, 18, 0.95);
+  border-top: 1px solid rgba(212, 175, 55, 0.2);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+  padding: 1.8rem 0;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 0.5rem 1rem;
+}
+
+.stat-num {
+  font-size: 2.3rem;
+  font-weight: 800;
+  color: var(--saffron);
+  display: block;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+}
+
+/* Cards */
+.card-tactical {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  backdrop-filter: blur(8px);
+}
+
+.card-tactical:hover {
+  transform: translateY(-5px);
+  border-color: var(--saffron);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), 0 0 15px rgba(255, 153, 51, 0.2);
+}
+
+.card-header-tactical {
+  background: rgba(10, 19, 12, 0.7);
+  border-bottom: 1px solid var(--card-border);
+  padding: 1rem 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.badge-saffron {
+  background-color: var(--saffron);
+  color: #000;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+.badge-army {
+  background-color: var(--army-accent);
+  color: #FFF;
+  border: 1px solid var(--army-gold);
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+.badge-navy {
+  background-color: #0d2b45;
+  color: #5dade2;
+  border: 1px solid #5dade2;
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+.badge-airforce {
+  background-color: #1a365d;
+  color: #90cdf4;
+  border: 1px solid #63b3ed;
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+/* War Heroes Gallery */
+.hero-card-img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  background: #0d1a10;
+  border-bottom: 2px solid var(--army-gold);
+}
+
+/* Chatbot Floating Widget */
+.chatbot-trigger-btn {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--saffron) 0%, var(--saffron-dark) 100%);
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6), 0 0 15px rgba(255, 153, 51, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  color: #FFFFFF;
+  cursor: pointer;
+  z-index: 1050;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chatbot-trigger-btn:hover {
+  transform: scale(1.08);
+}
+
+.chatbot-drawer {
+  position: fixed;
+  bottom: 100px;
+  right: 25px;
+  width: 390px;
+  max-width: calc(100vw - 40px);
+  height: 560px;
+  max-height: calc(100vh - 120px);
+  background: var(--army-deep);
+  border: 1px solid var(--army-gold);
+  border-radius: 16px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.8), 0 0 20px rgba(212, 175, 55, 0.2);
+  display: flex;
+  flex-direction: column;
+  z-index: 1050;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transform: translateY(20px) scale(0.95);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.chatbot-drawer.open {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+  pointer-events: all;
+}
+
+.chatbot-header {
+  background: linear-gradient(90deg, #122918 0%, #1c3b24 100%);
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--card-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.chatbot-body {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chat-bubble {
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  max-width: 85%;
+}
+
+.chat-bubble.bot {
+  background: rgba(27, 56, 35, 0.9);
+  border: 1px solid var(--card-border);
+  align-self: flex-start;
+  color: #F0F4F1;
+}
+
+.chat-bubble.user {
+  background: linear-gradient(135deg, var(--saffron-dark) 0%, var(--saffron) 100%);
+  color: #FFFFFF;
+  align-self: flex-end;
+}
+
+.chatbot-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 12px;
+  background: rgba(10, 19, 12, 0.5);
+  border-top: 1px solid rgba(46, 89, 58, 0.3);
+}
+
+.suggestion-pill {
+  font-size: 0.75rem;
+  background: rgba(255, 153, 51, 0.15);
+  border: 1px solid rgba(255, 153, 51, 0.4);
+  color: #ffb76b;
+  padding: 3px 8px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.suggestion-pill:hover {
+  background: var(--saffron);
+  color: #000;
+}
+
+.chatbot-footer {
+  padding: 10px 14px;
+  background: rgba(10, 19, 12, 0.9);
+  border-top: 1px solid var(--card-border);
+  display: flex;
+  gap: 8px;
+}
+
+/* Quiz Engine */
+.quiz-timer-box {
+  background: rgba(230, 81, 0, 0.15);
+  border: 2px solid var(--saffron);
+  color: var(--saffron);
+  font-size: 1.3rem;
+  font-weight: 800;
+  padding: 8px 16px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.quiz-option-label {
+  display: block;
+  background: rgba(27, 56, 35, 0.4);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.quiz-option-label:hover {
+  background: rgba(46, 89, 58, 0.6);
+  border-color: var(--saffron);
+}
+
+.quiz-option-radio:checked + .quiz-option-label {
+  background: rgba(255, 153, 51, 0.2);
+  border-color: var(--saffron);
+  font-weight: 600;
+}
+
+.palette-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin: 4px;
+  border: 1px solid var(--card-border);
+  background: rgba(27, 56, 35, 0.4);
+  color: #FFFFFF;
+  cursor: pointer;
+}
+
+.palette-btn.active {
+  border-color: var(--saffron);
+  background: var(--saffron);
+  color: #000;
+}
+
+.palette-btn.answered {
+  background: var(--india-green);
+  border-color: #27ae60;
+  color: #FFF;
+}
+
+/* Footer */
+.footer-army {
+  background: #060c07;
+  border-top: 2px solid rgba(212, 175, 55, 0.3);
+  padding: 3rem 1rem 1.5rem 1rem;
+  margin-top: auto;
+}
+
+.footer-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  display: block;
+  margin-bottom: 0.4rem;
+  transition: color 0.2s ease;
+}
+
+.footer-link:hover {
+  color: var(--saffron);
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2.2rem;
+  }
+  .stat-num {
+    font-size: 1.8rem;
+  }
+}
