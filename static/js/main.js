@@ -1,4 +1,4 @@
-// JAI HIND KI SENA - Core JavaScript
+// Digital Indian Defence Information System - Core JavaScript
 
 document.addEventListener('DOMContentLoaded', function () {
   // 1. Auto dismiss alerts after 5 seconds

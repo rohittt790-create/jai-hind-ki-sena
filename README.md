@@ -1,6 +1,6 @@
 # jai-hind-ki-sena
 
-**JAI HIND KI SENA 🇮🇳** — *The Ultimate Defence Aspirants & Engineering Cadet Portal*
+**Digital Indian Defence Information System 🇮🇳** — *The Ultimate Defence Aspirants & Engineering Cadet Portal*
 
 A full-stack Python & Flask web application designed to guide Indian Armed Forces aspirants through officer and cadet recruitment pathways, real-time eligibility evaluation, Computer-Based Testing (CBT), physical readiness tracking, military training & battalion deployment intelligence, the Sena Mitra AI assistant, and the 20-hero Param Vir Chakra Hall of Fame.
 

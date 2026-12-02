@@ -1,5 +1,5 @@
 -- ========================================================
--- Project: JAI HIND KI SENA 🇮🇳
+-- Project: Digital Indian Defence Information System 🇮🇳
 -- Database Schema for MySQL 8.0+ / MariaDB
 -- Character set: utf8mb4
 -- ========================================================

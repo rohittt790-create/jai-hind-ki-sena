@@ -67,7 +67,7 @@ app = create_app()
 if __name__ == '__main__':
     port = int(os.environ.get('PORT', 5050))
     print(f"================================================================")
-    print(f"  🇮🇳  JAI HIND KI SENA - DEFENCE ASPIRANT WEB APPLICATION  🇮🇳  ")
+    print(f"  🇮🇳  DIGITAL INDIAN DEFENCE INFORMATION SYSTEM  🇮🇳  ")
     print(f"  Serving on: http://127.0.0.1:{port}")
     print(f"  Admin: admin@jaihind.in / Admin@123")
     print(f"  Cadet: aspirant@jaihind.in / Cadet@123")

@@ -137,7 +137,7 @@ def build_presentation():
     p.alignment = PP_ALIGN.CENTER
 
     p = tf1.add_paragraph()
-    p.text = "JAI HIND KI SENA"
+    p.text = "Digital Indian Defence Information System"
     p.font.size = Pt(40)
     p.font.bold = True
     p.font.color.rgb = C_WHITE
@@ -498,7 +498,7 @@ def build_presentation():
     p.font.color.rgb = C_SAFFRON
 
     points = [
-        "JAI HIND KI SENA fulfills a critical national need by democratizing high-quality defence preparation for aspirants from every corner of India.",
+        "Digital Indian Defence Information System fulfills a critical national need by democratizing high-quality defence preparation for aspirants from every corner of India.",
         "Combines engineering precision (Flask, Python, SQL) with patriotic inspiration (PVC Hall of Fame).",
         "Demonstrates complete full-stack mastery: responsive UI, dynamic CBT testing engines, rule-based AI counseling, and robust administrative governance.",
         "Dedicated to the valour, courage, and selfless sacrifice of the Indian Armed Forces."

@@ -1,5 +1,5 @@
 """
-Seed script for JAI HIND KI SENA.
+Seed script for Digital Indian Defence Information System.
 Populates admin user, sample cadet, recruitment notices, war heroes, and mock test questions.
 """
 from werkzeug.security import generate_password_hash

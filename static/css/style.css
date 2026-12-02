@@ -1,5 +1,5 @@
 /* ========================================================
-   JAI HIND KI SENA 🇮🇳 - Military Modern Tactical Theme
+   Digital Indian Defence Information System 🇮🇳 - Military Modern Tactical Theme
    ======================================================== */
 
 :root {
@@ -53,27 +53,30 @@ body {
 
 .navbar-brand {
   font-weight: 800;
-  font-size: 1.45rem;
-  letter-spacing: 1.5px;
+  font-size: 0.92rem;
+  letter-spacing: 0.4px;
   color: #FFFFFF !important;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  white-space: nowrap;
 }
 
 .brand-crest {
-  width: 38px;
-  height: 38px;
+  width: 34px;
+  height: 34px;
   filter: drop-shadow(0 0 6px rgba(255, 153, 51, 0.5));
 }
 
 .nav-link {
   color: #d1dfd4 !important;
   font-weight: 500;
-  letter-spacing: 0.5px;
-  padding: 0.5rem 1rem !important;
+  font-size: 0.83rem;
+  letter-spacing: 0.2px;
+  padding: 0.4rem 0.55rem !important;
   transition: all 0.2s ease;
   border-radius: 4px;
+  white-space: nowrap;
 }
 
 .nav-link:hover, .nav-link.active {

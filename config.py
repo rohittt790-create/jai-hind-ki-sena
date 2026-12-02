@@ -17,6 +17,6 @@ class Config:
     SQLITE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'jai_hind_ki_sena.db')
     
     # Application details
-    APP_NAME = "JAI HIND KI SENA"
+    APP_NAME = "Digital Indian Defence Information System"
     APP_TAGLINE = "The Ultimate Defence Aspirants & Engineering Cadet Portal"
     VERSION = "2.0.0"

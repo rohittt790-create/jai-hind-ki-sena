@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% block title %}JAI HIND KI SENA 🇮🇳 | Defence Aspirants &amp; Cadet Portal{% endblock %}</title>
+  <title>{% block title %}Digital Indian Defence Information System 🇮🇳 | Defence Aspirants &amp; Cadet Portal{% endblock %}</title>
   
   <!-- Google Fonts & Font Awesome 6 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,7 +29,10 @@
     <div class="container-fluid px-lg-4">
       <a class="navbar-brand" href="{{ url_for('main.index') }}">
         <img src="{{ url_for('static', filename='img/army-crest.svg') }}" alt="Crest" class="brand-crest">
-        <span>JAI HIND <span style="color: var(--saffron);">KI SENA</span></span>
+        <span class="d-flex flex-column lh-sm">
+          <span style="font-size: 0.72rem; letter-spacing: 0.8px;">DIGITAL INDIAN</span>
+          <span style="color: var(--saffron); font-size: 0.78rem; letter-spacing: 0.5px;">DEFENCE INFORMATION SYSTEM</span>
+        </span>
       </a>
       
       <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
@@ -189,7 +192,7 @@
         <div class="col-lg-4 col-md-6">
           <div class="d-flex align-items-center gap-2 mb-2">
             <img src="{{ url_for('static', filename='img/army-crest.svg') }}" alt="Crest" style="width: 32px; height: 32px;">
-            <h5 class="fw-bold text-white mb-0">JAI HIND KI SENA</h5>
+            <h5 class="fw-bold text-white mb-0">Digital Indian Defence Information System</h5>
           </div>
           <p class="text-muted small mb-3">
             A comprehensive, modern preparation platform tailored for Indian defence aspirants, NCC cadets, and engineering graduates aspiring to serve the motherland in uniform.
@@ -242,7 +245,7 @@
       <hr class="border-secondary my-3">
       <div class="d-flex flex-wrap justify-content-between align-items-center small text-muted">
         <div>
-          &copy; 2026 <strong>JAI HIND KI SENA</strong>. Dedicated to the Valour &amp; Sacrifice of the Indian Armed Forces 🇮🇳.
+          &copy; 2026 <strong>Digital Indian Defence Information System</strong>. Dedicated to the Valour &amp; Sacrifice of the Indian Armed Forces 🇮🇳.
         </div>
         <div>
           Designed for Indian Defence Aspirants &amp; Engineering Students.

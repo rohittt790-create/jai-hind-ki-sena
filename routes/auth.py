@@ -73,7 +73,7 @@ def register():
                 INSERT INTO readiness_tracker (user_id, physical_1600m, physical_pushups, physical_chinups, written_gk_status, written_math_status, written_eng_status, ssb_stage1_status, notes)
                 VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
                 """,
-                (user_id, 'Pending', 20, 4, 'In Progress', 'In Progress', 'In Progress', 'Not Started', 'Enrolled in JAI HIND KI SENA preparation path.'),
+                (user_id, 'Pending', 20, 4, 'In Progress', 'In Progress', 'In Progress', 'Not Started', 'Enrolled in Digital Indian Defence Information System preparation path.'),
                 commit=True
             )
 
